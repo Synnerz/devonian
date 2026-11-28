@@ -267,9 +267,11 @@ abstract class SharedCategory(displayName: String) {
                 when (value) {
                     0 -> {
                         leftArrow.hide()
+                        rightArrow.unhide()
                     }
                     options.lastIndex -> {
                         rightArrow.hide()
+                        leftArrow.unhide()
                     }
                     else -> {
                         leftArrow.unhide()
@@ -285,9 +287,11 @@ abstract class SharedCategory(displayName: String) {
                 when (value) {
                     0 -> {
                         leftArrow.hide()
+                        rightArrow.unhide()
                     }
                     options.lastIndex -> {
                         rightArrow.hide()
+                        leftArrow.unhide()
                     }
                     else -> {
                         leftArrow.unhide()
