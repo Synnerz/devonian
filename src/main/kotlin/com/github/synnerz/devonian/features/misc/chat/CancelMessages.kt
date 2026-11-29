@@ -71,13 +71,21 @@ object CancelMessages : Screen(Component.literal("Devonian.CancelMessages")) {
                 object : TypeToken<List<String>>() {}.type
             )
             if (json.isNullOrEmpty()) return@onMouseRelease
+
+            var imported = 0
+            var duplicates = 0
+
             json.forEach { v ->
-                if (messageSelection.any { it.data.message == v }) return@forEach
+                if (messageSelection.any { it.data.message == v }) {
+                    duplicates++
+                    return@forEach
+                }
                 createCancel(if (components.isEmpty()) 1 else 1 + (components.size % 7), v, true)
+                imported++
             }
             updateCache()
             rebuildCache()
-            ChatUtils.sendMessage("&bImported CancelMessage from clipboard", true)
+            ChatUtils.sendMessage("&bImported &6$imported&b CancelMessage entries from clipboard &7(with $duplicates duplicates)", true)
         }
     }
     private val addRect = UIRect(39.5, 89.0, 20.0, 10.0, parent = main).apply {
@@ -99,7 +107,7 @@ object CancelMessages : Screen(Component.literal("Devonian.CancelMessages")) {
 
             val encoded = Base64.getEncoder().encodeToString(json.toByteArray(Charsets.UTF_8))
             minecraft.keyboardHandler.clipboard = encoded
-            ChatUtils.sendMessage("&bExported CancelMessage to clipboard", true)
+            ChatUtils.sendMessage("&bExported &6${selectedMessages.size}&b CancelMessage entries to clipboard", true)
         }
     }
     private val leftArrow = UIRect(1.0, 89.0, 10.0, 10.0, parent = main).apply {
