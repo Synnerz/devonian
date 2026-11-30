@@ -102,6 +102,10 @@ object CancelMessages : Screen(Component.literal("Devonian.CancelMessages")) {
         addChild(UIText(0.0, 0.0, 100.0, 100.0, "Export", true).apply { textScale = 1.5f })
         onMouseRelease {
             if (it.button != 1) return@onMouseRelease
+            if (selectedMessages.isEmpty()) {
+                ChatUtils.sendMessage("&cPlease select at least &f1&c message to export &7(click the checkbox at the left side or the top left to select all)", true)
+                return@onMouseRelease
+            }
             val json = PersistentJson.gson.toJson(selectedMessages.map { it.message })
             if (json.isEmpty()) return@onMouseRelease
 
