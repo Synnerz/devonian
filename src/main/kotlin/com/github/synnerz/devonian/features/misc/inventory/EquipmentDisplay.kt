@@ -16,9 +16,13 @@ import com.google.gson.JsonObject
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.core.component.DataComponents
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.StringTag
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.component.ItemLore
 import java.awt.Color
 import java.util.*
@@ -62,14 +66,27 @@ object EquipmentDisplay : Feature(
         val texture: String? = null,
         val slot: Int = -1,
         val lore: List<String>? = null,
+        val itemId: String? = null,
     ) {
         val itemStack by lazy {
             if (texture == null)
                 ItemStack.EMPTY
             else
-                ItemUtils.fakeSkull(texture).apply {
-                    if (lore == null) return@apply
-                    set(DataComponents.LORE, ItemLore(lore.map { Component.literal(it) }))
+                ItemStack(Items.PAPER).apply {
+                    val res = runCatching {
+                        set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("hypixel_skyblock", texture))
+                        if (lore != null)
+                            set(DataComponents.LORE, ItemLore(lore.map { Component.literal(it) }))
+
+                        itemId ?: return@apply
+                        val comp = CompoundTag()
+                        comp.put("id", StringTag.valueOf(itemId))
+                        set(DataComponents.CUSTOM_DATA, CustomData.of(comp))
+                    }
+                    if (!res.isFailure) return@apply
+
+                    println("Devonian\$EquipmentItem")
+                    res.exceptionOrNull()?.printStackTrace()
                 }
         }
 
@@ -90,7 +107,10 @@ object EquipmentDisplay : Feature(
                 val loreObj = obj.get("lore") ?: return@forEachIndexed
                 if (loreObj.isJsonNull) return@forEachIndexed
                 val lore = loreObj.asJsonArray.map { it.asString }
-                equipment.add(idx, EquipmentItem(texture, -1, lore))
+                val itemIdObj = obj.get("itemId") ?: return@forEachIndexed
+                if (itemIdObj.isJsonNull) return@forEachIndexed
+                val itemId = itemIdObj.asString
+                equipment.add(idx, EquipmentItem(texture, -1, lore, itemId))
             }
         }
         Config.onPreSave {
@@ -102,6 +122,7 @@ object EquipmentDisplay : Feature(
                 val arr2 = JsonArray()
                 it.lore?.forEach { l -> arr2.add(l) }
                 obj.addProperty("texture", it.texture)
+                obj.addProperty("itemId", it.itemId)
                 obj.add("lore", arr2)
                 array.add(obj)
             }
@@ -132,7 +153,7 @@ object EquipmentDisplay : Feature(
                 return@on
             }
 
-            val texture = ItemUtils.texture(itemStack) ?: return@on
+            val texture = ItemUtils.texture(itemStack) ?: itemStack.get(DataComponents.ITEM_MODEL)?.path ?: return@on
             Scheduler.scheduleTask {
                 val idx = equipmentSlots.reversed().indexOf(slot)
                 if (idx == -1) return@scheduleTask
@@ -145,7 +166,8 @@ object EquipmentDisplay : Feature(
                         // TODO: maybe fix the obfuscated color code not working properly
                         itemStack.customName?.let { add(it.colorCodes()) }
                         ItemUtils.lore(itemStack, true)?.let { addAll(it) }
-                    }
+                    },
+                    ItemUtils.skyblockId(itemStack),
                 ))
             }
         }
