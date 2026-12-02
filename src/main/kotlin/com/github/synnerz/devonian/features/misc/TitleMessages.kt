@@ -79,13 +79,21 @@ object TitleMessages : Screen(Component.literal("Devonian.TitleMessages")) {
                 object : TypeToken<Map<String, String>>() {}.type
             )
             if (json.isNullOrEmpty()) return@onMouseRelease
+
+            var imported = 0
+            var duplicates = 0
+
             json.forEach { (k, v) ->
-                if (specialTitles.any { it.titleCriteria.criteria == k }) return@forEach
+                if (specialTitles.any { it.titleCriteria.criteria == k }) {
+                    duplicates++
+                    return@forEach
+                }
                 createCriteria(if (components.isEmpty()) 1 else 1 + (components.size % 7), k, v, true)
+                imported++
             }
             updateCache()
             rebuildCache()
-            ChatUtils.sendMessage("&bImported TitleMessages from clipboard", true)
+            ChatUtils.sendMessage("&bImported &6$imported&b TitleMessage entries from clipboard &7(with $duplicates duplicates)", true)
         }
     }
     private val addRect = UIRect(39.5, 89.0, 20.0, 10.0, parent = main).apply {
@@ -101,12 +109,16 @@ object TitleMessages : Screen(Component.literal("Devonian.TitleMessages")) {
         addChild(UIText(0.0, 0.0, 100.0, 100.0, "Export", true).apply { textScale = 1.5f })
         onMouseRelease {
             if (it.button != 1) return@onMouseRelease
+            if (selectedTitles.isEmpty()) {
+                ChatUtils.sendMessage("&cPlease select at least &f1&c message to export &7(click the checkbox at the left side or the top left to select all)", true)
+                return@onMouseRelease
+            }
             val json = PersistentJson.gson.toJson(buildMap { selectedTitles.forEach { put(it.criteria, it.message) } })
             if (json.isEmpty()) return@onMouseRelease
 
             val encoded = Base64.getEncoder().encodeToString(json.toByteArray(Charsets.UTF_8))
             minecraft.keyboardHandler.clipboard = encoded
-            ChatUtils.sendMessage("&bExported TitleMessages to clipboard", true)
+            ChatUtils.sendMessage("&bExported &6${selectedTitles.size}&b TitleMessage entries to clipboard", true)
         }
     }
     private val leftArrow = UIRect(1.0, 89.0, 10.0, 10.0, parent = main).apply {
