@@ -7,6 +7,7 @@ import com.github.synnerz.devonian.api.dungeon.DungeonRoom
 import com.github.synnerz.devonian.api.dungeon.DungeonScanner
 import com.github.synnerz.devonian.api.dungeon.Dungeons
 import com.github.synnerz.devonian.api.dungeon.DungeonStages
+import com.github.synnerz.devonian.api.dungeon.mapEnums.RoomTypes
 import com.github.synnerz.devonian.api.events.*
 import com.github.synnerz.devonian.config.Categories
 import com.github.synnerz.devonian.features.Feature
@@ -125,6 +126,12 @@ object DungeonWaypoints : Feature(
         "The color of the highlight filled for prince waypoints",
         "Prince Filled"
     )
+    private val SETTING_ONLY_RARE_ROOMS = addSwitch(
+        "onlyRareRooms",
+        false,
+        "Only shows waypoints whenever inside a rare room",
+        "Only Rare Rooms",
+    )
     val waypointsData = Gson().fromJson(
         this::class.java.getResourceAsStream("/assets/devonian/dungeons/DungeonWaypoints.json")
             ?.bufferedReader()
@@ -206,6 +213,7 @@ object DungeonWaypoints : Feature(
         on<DungeonEvent.RoomEnter> { event ->
             val room = event.room
             val id = room.roomID ?: return@on
+            if (SETTING_ONLY_RARE_ROOMS.get() && room.type != RoomTypes.RARE) return@on
             roomID = id
 
             if (getWaypoints(id) != null) return@on
