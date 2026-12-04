@@ -23,7 +23,7 @@ object FireFreezeTimer : TextHudFeature(
     override fun initialize() {
         on<ChatEvent> { event ->
             if (event.message != "[BOSS] The Professor: Oh? You found my Guardians' one weakness?") return@on
-            startedAt = EventBus.serverTicks() + 110
+            startedAt = EventBus.serverTicks() + 62
         }
 
         on<ClientThreadServerTickEvent> {
