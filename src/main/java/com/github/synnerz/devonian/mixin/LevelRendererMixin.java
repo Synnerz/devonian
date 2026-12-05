@@ -7,6 +7,7 @@ import com.github.synnerz.devonian.utils.render.impl.Render3DVertex;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -43,6 +44,11 @@ public class LevelRendererMixin {
         new RenderWorldEvent(levelRenderState).post();
 
         return ps;
+    }
+
+    @ModifyReturnValue(method = "frameHasAlwaysOnTopGizmos", at = @At("RETURN"))
+    private boolean devonian$FrameHasAlwaysOnTopGizmos(boolean original) {
+        return original || Render3DVertex.INSTANCE.internalHasPhaseRenders();
     }
 
     @Definition(id = "hasAlwaysOnTopGizmos", local = @Local(type = boolean.class, name = "hasAlwaysOnTopGizmos", argsOnly = true))
