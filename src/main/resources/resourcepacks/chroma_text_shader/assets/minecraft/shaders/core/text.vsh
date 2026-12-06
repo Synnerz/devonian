@@ -36,12 +36,17 @@ void main() {
     #if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
         sphericalVertexDistance = fog_spherical_distance(Position);
         cylindricalVertexDistance = fog_cylindrical_distance(Position);
-        vertexColor = Color * sample_lightmap(Sampler2, UV2);
-    #else
         #ifdef DEVONIAN_CHROMA_TEXT
-            origColor = Color;
+            vertexColor = Color * texelFetch(Sampler2, UV2 / 16, 0);
+         #else
+            vertexColor = Color * sample_lightmap(Sampler2, UV2);
         #endif
-            vertexColor = Color;
-        #endif
-            texCoord0 = UV0;
+    #else
+        vertexColor = Color;
+    #endif
+    texCoord0 = UV0;
+
+    #ifdef DEVONIAN_CHROMA_TEXT
+        origColor = Color;
+    #endif
 }
