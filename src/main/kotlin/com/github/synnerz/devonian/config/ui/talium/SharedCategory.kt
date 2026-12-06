@@ -264,40 +264,40 @@ abstract class SharedCategory(displayName: String) {
                     centerText.textScale = DESCRIPTION_TEXT_SCALE / w.scaleFactor
                 }
 
-                when (value) {
-                    0 -> {
-                        leftArrow.hide()
-                        rightArrow.unhide()
-                    }
-                    options.lastIndex -> {
-                        rightArrow.hide()
-                        leftArrow.unhide()
-                    }
-                    else -> {
-                        leftArrow.unhide()
-                        rightArrow.unhide()
-                    }
-                }
+//                when (value) {
+//                    0 -> {
+//                        leftArrow.hide()
+//                        rightArrow.unhide()
+//                    }
+//                    options.lastIndex -> {
+//                        rightArrow.hide()
+//                        leftArrow.unhide()
+//                    }
+//                    else -> {
+//                        leftArrow.unhide()
+//                        rightArrow.unhide()
+//                    }
+//                }
             }
 
             override fun setOption(idx: Int) {
                 super.setOption(idx)
                 configData.set(value)
 
-                when (value) {
-                    0 -> {
-                        leftArrow.hide()
-                        rightArrow.unhide()
-                    }
-                    options.lastIndex -> {
-                        rightArrow.hide()
-                        leftArrow.unhide()
-                    }
-                    else -> {
-                        leftArrow.unhide()
-                        rightArrow.unhide()
-                    }
-                }
+//                when (value) {
+//                    0 -> {
+//                        leftArrow.hide()
+//                        rightArrow.unhide()
+//                    }
+//                    options.lastIndex -> {
+//                        rightArrow.hide()
+//                        leftArrow.unhide()
+//                    }
+//                    else -> {
+//                        leftArrow.unhide()
+//                        rightArrow.unhide()
+//                    }
+//                }
             }
         }.apply {
             setColor(ColorPalette.TERTIARY_COLOR)
