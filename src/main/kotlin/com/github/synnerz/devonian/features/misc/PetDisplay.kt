@@ -85,7 +85,7 @@ object PetDisplay : TextHudFeature(
     // 1: level, 2: cosmetic level, 3: color code, 4: pet name, 5: skin
     private val autoPetRuleRegex = "^§cAutopet §eequipped your §7\\[Lvl (\\d+)](?: §8\\[§\\w([\\dkmb.,]+)§?8?§\\w[✦⚔]§8])? ((?:§.)*)([\\w\\s]+)((?:§.)* (?:§.)*✦)?§e! §a§lVIEW RULE$".toRegex()
     // 1: pet name, 2: skin
-    private val despawnedPetRegex = "^You despawned your ([\\w\\s]+)( ✦)?!$".toRegex()
+    private val despawnedPetRegex = "^You despawned your (?:\\[Lvl \\d+] )?([\\w\\s]+)( ✦)?!$".toRegex()
     // 1: color code, 2: pet name, 3: skin
     // private val formattedDespawnedPetRegex = "^§r§aYou despawned your §r((?:§.)*)([\w\s]+)(?:§r((?:§.)* ✦))?§r§a!$".toRegex()
     // 1: level, 2: cosmetic level, 3: pet name, 4: skin
@@ -327,6 +327,7 @@ object PetDisplay : TextHudFeature(
             if (despawnedPetRegex.matches(event.message)) {
                 currentPet = null
                 lastSkin = null
+                fakeItem = ItemStack.EMPTY
                 return@on
             }
         }
