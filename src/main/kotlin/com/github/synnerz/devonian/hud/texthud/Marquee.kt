@@ -1,9 +1,11 @@
 package com.github.synnerz.devonian.hud.texthud
 
+import com.github.synnerz.devonian.Devonian
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import kotlin.math.ceil
 import kotlin.math.max
+import kotlin.math.min
 
 class Marquee(name: String, data: DataProvider) : StylizedTextHud(name, data) {
     override fun getWidth(): Double = maxLen * scale
@@ -41,12 +43,19 @@ class Marquee(name: String, data: DataProvider) : StylizedTextHud(name, data) {
 
     override fun renderText(ctx: GuiGraphicsExtractor) {
         val h = getHeight()
-        ctx.scissorStack.push(
-            ScreenRectangle(
-                ceil(actualX).toInt(), ceil(y - h).toInt(),
-                (maxLen * scale).toInt(), (h * 3.0).toInt()
-            )
+        val window = Devonian.minecraft.window
+        val guiScale = window.guiScale
+        val rect = ScreenRectangle(
+            ceil(actualX).toInt(), ceil(y - h).toInt(),
+            (maxLen * scale).toInt(), (h * 3.0).toInt()
         )
+        // sad eq noises
+        val left = rect.left() * guiScale
+        val right = min(rect.right() * guiScale, window.width)
+        val bottom = min(rect.bottom() * guiScale, window.height)
+        if (window.height - bottom < 0 || right - left < 0) return
+
+        ctx.scissorStack.push(rect)
         super.renderText(ctx)
         ctx.scissorStack.pop()
     }
