@@ -11,6 +11,7 @@ import com.github.synnerz.talium.components.UIRect
 import com.github.synnerz.talium.components.UIScrollable
 import com.github.synnerz.talium.components.UIText
 import com.github.synnerz.talium.events.UIEvent
+import com.github.synnerz.talium.events.UIFocusEvent
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.CharacterEvent
@@ -85,7 +86,19 @@ object ConfigGui : Screen(Component.literal("Devonian.ConfigGui")) {
         DevonianCommand.onRun {
             Scheduler.scheduleTask {
                 Devonian.minecraft.setScreenAndShow(this)
-                background.focus()
+                // if nothing has been searched, let talium handle the focus
+                if (searchCategory.searchbar.text.isEmpty()) {
+                    background.focus()
+                    searchCategory.searchbar.focus()
+                    return@scheduleTask
+                }
+
+                // else self roll the focus one component at a time so we avoid
+                // getting focus on any searched components
+                propFocus(background)
+                propFocus(main)
+                propFocus(leftPanel)
+                propFocus(rightPanel)
                 searchCategory.searchbar.focus()
             }
             return@onRun 1
@@ -93,9 +106,17 @@ object ConfigGui : Screen(Component.literal("Devonian.ConfigGui")) {
         DevonianCommand.command.subcommand("configui") { _, args ->
             Scheduler.scheduleTask {
                 Devonian.minecraft.setScreenAndShow(this)
-                background.focus()
-                searchCategory.searchbar.focus()
+                if (searchCategory.searchbar.text.isEmpty()) {
+                    background.focus()
+                    searchCategory.searchbar.focus()
+                    return@scheduleTask
+                }
 
+                propFocus(background)
+                propFocus(main)
+                propFocus(leftPanel)
+                propFocus(rightPanel)
+                searchCategory.searchbar.focus()
             }
             return@subcommand 1
         }
@@ -105,6 +126,14 @@ object ConfigGui : Screen(Component.literal("Devonian.ConfigGui")) {
                  it.rebuildComps()
              }
         }
+    }
+
+    private fun propFocus(comp: UIRect) {
+        // propagates the focus event but cancels the downwards propagation
+        // this is so only one component gets focused and not every
+        val event = UIFocusEvent(true, comp)
+        event.propagate = false
+        comp.propagateFocus(event)
     }
 
     fun requestModal(ui: UIBase?) {
