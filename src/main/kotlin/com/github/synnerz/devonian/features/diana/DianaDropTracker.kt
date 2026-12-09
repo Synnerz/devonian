@@ -68,6 +68,7 @@ object DianaDropTracker : TextHudFeature(
             data.minosRelic = 0
             data.crochetTigerPlushie = 0
             data.braidedGriffinFeather = 0
+            data.coins = 0
             1
         }
     }
