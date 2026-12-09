@@ -2,13 +2,15 @@ package com.github.synnerz.devonian.api.bufimgrenderer
 
 import com.github.synnerz.devonian.Devonian
 import com.github.synnerz.devonian.utils.render.states.TexturedQuadRenderState
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import kotlinx.atomicfu.atomic
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.RenderPipelines
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant
 import net.minecraft.resources.Identifier
 import org.joml.Matrix3x2f
 import java.awt.image.BufferedImage
@@ -141,10 +143,12 @@ abstract class BufferedImageRenderer<T>(val name: String) {
     companion object {
         val pool = Executors.newVirtualThreadPerTaskExecutor()!!
 
-        val pipeline = RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
+        // TODO: figure out if we can put our own pipeline location ?
+        val pipeline = GuiPipeline.of(GuiRenderPipelineVariant.TEXTURED)
+        /* RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
             .withLocation("devonian/buffered_image_textured_triangle_strip")
             .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
             .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .build()
+            .build()*/
     }
 }

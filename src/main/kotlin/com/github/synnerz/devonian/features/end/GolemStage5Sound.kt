@@ -12,7 +12,7 @@ object GolemStage5Sound : Feature(
     "the end",
 ) {
     private val golemSpawnRegex = "^The ground begins to shake as an End Stone Protector rises from below!$".toRegex()
-    private val soundEvent = SoundEvents.ANVIL_PLACE
+    private val soundEvent = SoundEvents.ANVIL_LAND
 
     override fun initialize() {
         on<ChatEvent> { event ->

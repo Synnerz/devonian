@@ -1,7 +1,8 @@
 package com.github.synnerz.devonian.utils.render.states
 
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.vertex.VertexConsumer
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
@@ -11,7 +12,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 class QuadRenderState(
-    val pipeline: RenderPipeline,
+    val pipeline: GuiPipeline,
     val pose: Matrix3x2f,
     val x00: Float,
     val y00: Float,
@@ -25,7 +26,7 @@ class QuadRenderState(
     val scissorArea: ScreenRectangle? = null
 ) : GuiElementRenderState {
     constructor(
-        pipeline: RenderPipeline,
+        pipeline: GuiPipeline,
         pose: Matrix3x2f,
         x0: Float,
         y0: Float,
@@ -92,7 +93,7 @@ class QuadRenderState(
         vertexConsumer.addVertexWith2DPose(pose, x10, y10).setColor(color)
     }
 
-    override fun pipeline(): RenderPipeline = pipeline
+    override fun pipeline(): GuiPipeline = pipeline
     override fun textureSetup(): TextureSetup = TextureSetup.noTexture()
     override fun scissorArea(): ScreenRectangle? = scissorArea
     override fun bounds(): ScreenRectangle = bounds

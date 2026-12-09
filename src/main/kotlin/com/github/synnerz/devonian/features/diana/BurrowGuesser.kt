@@ -171,7 +171,7 @@ object BurrowGuesser : Feature(
                 Scheduler.scheduleTask {
                     minecraft.level?.playLocalSound(
                         it.x, it.y, it.z,
-                        SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS,
+                        SoundEvents.ANVIL_LAND, SoundSource.BLOCKS,
                         1f, 1f, false
                     )
                 }

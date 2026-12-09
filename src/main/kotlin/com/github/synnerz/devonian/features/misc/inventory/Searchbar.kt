@@ -24,8 +24,9 @@ import com.github.synnerz.talium.effects.OutlineEffect
 import com.github.synnerz.talium.utils.Renderer
 import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant
 import org.joml.Matrix3x2f
 import java.awt.Color
 
@@ -157,12 +158,12 @@ object Searchbar : HudFeature(
         Renderer.stack.popMatrix()
     }
 
-    override fun sampleDraw(ctx: GuiGraphicsExtractor, mx: Int, my: Int, selected: Boolean) {
+    override fun sampleDraw(ctx: GuiGraphicsExtractor, selected: Boolean) {
         val pos = getBounds()
 
         ctx.guiRenderState.addGuiElement(
             QuadRenderState(
-                RenderPipelines.GUI,
+                GuiPipeline.DEFAULT,
                 Matrix3x2f(ctx.pose()),
                 pos.x.toFloat(), pos.y.toFloat(),
                 (pos.x + pos.w).toFloat(), (pos.y + pos.h).toFloat(),
@@ -170,7 +171,7 @@ object Searchbar : HudFeature(
                 ctx.scissorStack.peek(),
             )
         )
-        super.sampleDraw(ctx, mx, my, selected)
+        super.sampleDraw(ctx, selected)
     }
 
     override fun initialize() {

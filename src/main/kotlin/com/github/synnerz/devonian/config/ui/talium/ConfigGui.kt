@@ -141,12 +141,12 @@ object ConfigGui : Screen(Component.literal("Devonian.ConfigGui")) {
         ui?.unhide()
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
         background.draw()
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor) {
     }
 
     override fun charTyped(characterEvent: CharacterEvent): Boolean {

@@ -29,8 +29,8 @@ import com.github.synnerz.devonian.utils.render.Render2D
 import com.github.synnerz.devonian.utils.render.states.QuadRenderState
 import com.github.synnerz.talium.utils.state.GradientRectangleState
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiTextRenderState
 import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
@@ -398,7 +398,7 @@ interface ITerminalSolver {
     fun renderRectangle(ctx: GuiGraphicsExtractor, x1: Double, y1: Double, x2: Double, y2: Double, color: Int) {
         ctx.guiRenderState.addGuiElement(
             QuadRenderState(
-                RenderPipelines.GUI,
+                GuiPipeline.DEFAULT,
                 Matrix3x2f(ctx.pose()),
                 x1.toFloat(), y1.toFloat(),
                 x2.toFloat(), y2.toFloat(),

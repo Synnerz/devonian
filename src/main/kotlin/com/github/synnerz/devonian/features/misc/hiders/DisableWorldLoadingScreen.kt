@@ -42,7 +42,7 @@ object DisableWorldLoadingScreen : Feature(
     }
 
     object PausingOverlay : Overlay() {
-        override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {}
+        override fun extractRenderState(graphics: GuiGraphicsExtractor) {}
 
         override fun tick() {
             val screen = levelLoadingScreen ?: return

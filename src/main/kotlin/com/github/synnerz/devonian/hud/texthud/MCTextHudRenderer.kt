@@ -9,7 +9,8 @@ import com.github.synnerz.devonian.utils.StringUtils.replaceCodes
 import com.github.synnerz.devonian.utils.render.states.QuadRenderState
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant
 import net.minecraft.client.renderer.state.gui.GuiTextRenderState
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
@@ -62,7 +63,7 @@ class MCTextHudRenderer(name: String) : IStylizedTextHudRenderer(name) {
 
         if (params.backdrop == Backdrop.Line) ctx.guiRenderState.addGuiElement(
             QuadRenderState(
-                RenderPipelines.GUI,
+                GuiPipeline.DEFAULT,
                 mat,
                 x, y,
                 (x + data.width / parent.scale * parent.renderScale).toFloat(),
@@ -182,7 +183,7 @@ class MCTextHudRenderer(name: String) : IStylizedTextHudRenderer(name) {
 
         if (params.backdrop == Backdrop.Full) ctx.guiRenderState.addGuiElement(
             QuadRenderState(
-                RenderPipelines.GUI,
+                GuiPipeline.DEFAULT,
                 mat,
                 0f, 0f,
                 bounds.w.toFloat() / parent.scale, bounds.h.toFloat() / parent.scale,
@@ -237,7 +238,7 @@ class MCTextHudRenderer(name: String) : IStylizedTextHudRenderer(name) {
                 val comp = MutableComponent.create(
                     PlainTextContents.create(
                         buildString {
-                            c.contents.visit {
+                            c.contents.visitUnbounded {
                                 append(replaceColorsRegex.replace(it) {
                                     if (it.value.endsWith('r')) "§r§0"
                                     else "§0"

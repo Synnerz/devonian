@@ -6,7 +6,7 @@ import com.github.synnerz.devonian.hud.texthud.TextHudFeature
 import com.github.synnerz.devonian.mixin.accessor.ParticleAccessor
 import com.github.synnerz.devonian.utils.BoundingBox
 import com.github.synnerz.devonian.utils.StringUtils
-import net.minecraft.client.gui.screens.inventory.InventoryScreen
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.particles.DustParticleOptions
 import net.minecraft.core.particles.ParticleTypes
@@ -148,7 +148,7 @@ object Deployables : TextHudFeature(
             val entScale = ent.scale
             val renderScale = scale * bounds.h.toFloat() / entScale
             val offset = Vector3f(0f, 2f * entScale * scale, 0f)
-            val state = InventoryScreen.extractRenderState(ent)
+            val state = EntityPortraitWidget.extractRenderState(ent)
 
             event.ctx.entity(
                 state,

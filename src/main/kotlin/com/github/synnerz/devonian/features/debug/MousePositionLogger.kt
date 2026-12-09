@@ -58,8 +58,8 @@ object MousePositionLogger : TextHudFeature(
 
         val o = JsonDataObject()
         o.set("type", "grab")
-        o.set("x", minecraft.mouseHandler.xpos())
-        o.set("y", minecraft.mouseHandler.ypos())
+        o.set("x", minecraft.mouseHandler.xpos)
+        o.set("y", minecraft.mouseHandler.ypos)
         o.set("time", System.currentTimeMillis() - mouseLogger.startTime)
 
         mouseLogger.offer(o)
@@ -70,8 +70,8 @@ object MousePositionLogger : TextHudFeature(
 
         val o = JsonDataObject()
         o.set("type", "release")
-        o.set("x", minecraft.mouseHandler.xpos())
-        o.set("y", minecraft.mouseHandler.ypos())
+        o.set("x", minecraft.mouseHandler.xpos)
+        o.set("y", minecraft.mouseHandler.ypos)
         o.set("time", System.currentTimeMillis() - mouseLogger.startTime)
 
         mouseLogger.offer(o)

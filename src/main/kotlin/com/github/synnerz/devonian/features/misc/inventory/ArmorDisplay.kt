@@ -83,7 +83,7 @@ object ArmorDisplay : HudFeature(
         ctx.pose().popMatrix()
     }
 
-    override fun sampleDraw(ctx: GuiGraphicsExtractor, mx: Int, my: Int, selected: Boolean) {
+    override fun sampleDraw(ctx: GuiGraphicsExtractor, selected: Boolean) {
         ctx.pose().pushMatrix()
         ctx.pose().translate(x.toFloat(), y.toFloat())
         ctx.pose().scale(scale)
@@ -99,7 +99,7 @@ object ArmorDisplay : HudFeature(
 
         ctx.pose().popMatrix()
 
-        super.sampleDraw(ctx, mx, my, selected)
+        super.sampleDraw(ctx, selected)
     }
 
     override fun initialize() {

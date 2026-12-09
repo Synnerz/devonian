@@ -151,7 +151,7 @@ abstract class HudFeature(
         drawImpl(ctx)
     }
 
-    open fun sampleDraw(ctx: GuiGraphicsExtractor, mx: Int, my: Int, selected: Boolean) {
+    open fun sampleDraw(ctx: GuiGraphicsExtractor, selected: Boolean) {
         val bounds = getBounds()
 
         if (!isInternal && !isEnabled()) {

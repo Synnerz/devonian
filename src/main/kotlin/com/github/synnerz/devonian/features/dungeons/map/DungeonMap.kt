@@ -24,11 +24,11 @@ import com.github.synnerz.devonian.utils.render.states.TexturedQuadRenderState
 import com.mojang.renderpearl.api.textures.GpuSampler
 import com.mojang.renderpearl.api.textures.GpuTextureView
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.ChatComponent
 import net.minecraft.client.gui.components.PlayerFaceExtractor.*
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.resources.Identifier
 import org.joml.Matrix3x2f
 import java.awt.Color
@@ -1001,7 +1001,7 @@ object DungeonMap : HudFeature(
         if (bgColor.alpha > 0) {
             ctx.guiRenderState.addGuiElement(
                 QuadRenderState(
-                    RenderPipelines.GUI,
+                    GuiPipeline.DEFAULT,
                     Matrix3x2f(ctx.pose()),
                     0f, 0f,
                     bounds.w.toFloat(), bounds.h.toFloat(),
@@ -1108,8 +1108,8 @@ object DungeonMap : HudFeature(
                 val skin = info.skin
                 val rl = skin.body.texturePath()
                 val texture = Devonian.minecraft.textureManager.getTexture(rl)
-                textureView = texture.textureView
-                sampler = texture.sampler
+                textureView = texture.textureView()
+                sampler = texture.sampler()
             } else {
                 dxf *= 2.8f
                 dyf *= 2.8f
@@ -1238,11 +1238,11 @@ object DungeonMap : HudFeature(
         }
     }
 
-    override fun sampleDraw(ctx: GuiGraphicsExtractor, mx: Int, my: Int, selected: Boolean) {
+    override fun sampleDraw(ctx: GuiGraphicsExtractor, selected: Boolean) {
         val pos = getBounds()
         ctx.centeredText(minecraft.font, "Dungeon Map :)", (pos.x + pos.w / 2.0).toInt(), (pos.y + pos.h / 2.0).toInt(), -1)
 
-        super.sampleDraw(ctx, mx, my, selected)
+        super.sampleDraw(ctx, selected)
     }
 
     override fun onWorldChange(event: WorldChangeEvent) {

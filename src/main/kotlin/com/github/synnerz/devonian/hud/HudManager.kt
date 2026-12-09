@@ -197,17 +197,17 @@ object HudManager : Screen(Component.literal("Devonian.HudManager")) {
         return false
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
         for (hud in allShownHuds) {
             if (hud.isEnabled()) continue
             if (hud.isInternal) continue
             if (!hud.isVisibleEdit()) continue
-            hud.sampleDraw(graphics, mouseX, mouseY, hud == hoveredHud || hud in selectedHuds)
+            hud.sampleDraw(graphics, hud == hoveredHud || hud in selectedHuds)
         }
 
         val window = minecraft.window
         graphics.fill(0, 0, window.guiScaledWidth, window.guiScaledHeight, 0x80000000.toInt())
-        super.extractRenderState(graphics, mouseX, mouseY, a)
+        super.extractRenderState(graphics)
         if (HudManagerGrid.isEnabled()) {
             var x = gridSize
             while (x < window.guiScaledWidth) {
@@ -258,7 +258,7 @@ object HudManager : Screen(Component.literal("Devonian.HudManager")) {
         for (hud in allShownHuds) {
             if (!hud.isEnabled() && !hud.isInternal) continue
             if (!hud.isVisibleEdit()) continue
-            hud.sampleDraw(graphics, mouseX, mouseY, hud == hoveredHud || hud in selectedHuds)
+            hud.sampleDraw(graphics, hud == hoveredHud || hud in selectedHuds)
         }
     }
 

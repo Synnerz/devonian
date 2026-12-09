@@ -86,13 +86,13 @@ abstract class TextHudFeature(
         hud.setLines(getEditText())
     }
 
-    override fun sampleDraw(ctx: GuiGraphicsExtractor, mx: Int, my: Int, selected: Boolean) {
+    override fun sampleDraw(ctx: GuiGraphicsExtractor, selected: Boolean) {
         if (!isEditing) hud.storeLines()
         isEditing = true
         setEditDisplay()
         hud.draw(ctx)
 
-        super.sampleDraw(ctx, mx, my, selected)
+        super.sampleDraw(ctx, selected)
 
         Render2D.drawCircle(ctx, (x + 0.5).toInt(), (y + 0.5).toInt(), 3, Color.RED)
     }

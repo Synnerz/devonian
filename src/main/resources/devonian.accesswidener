@@ -15,3 +15,6 @@ accessible method net/minecraft/client/renderer/feature/RenderTypeFeatureRendere
 accessible class net/minecraft/client/renderer/rendertype/RenderSetup$TextureBinding
 accessible class net/minecraft/client/gui/components/ChatComponent$LineConsumer
 accessible class net/minecraft/client/gui/components/ChatComponent$AlphaCalculator
+accessible field net/minecraft/client/MouseHandler xpos D
+accessible field net/minecraft/client/MouseHandler ypos D
+accessible method net/minecraft/client/gui/screens/social/EntityPortraitWidget extractRenderState (Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;

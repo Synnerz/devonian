@@ -6,7 +6,7 @@ import com.github.synnerz.devonian.utils.StringUtils.clearCodes
 import com.github.synnerz.devonian.utils.render.states.QuadRenderState
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import org.joml.Matrix3x2f
 import java.awt.Color
 import kotlin.math.ceil
@@ -91,7 +91,7 @@ object Render2D {
 
     @JvmOverloads
     fun drawRect(ctx: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, color: Color = Color.WHITE) {
-        ctx.fill(RenderPipelines.GUI, x, y, x + width, y + height, color.rgb)
+        ctx.fill(x, y, x + width, y + height, color.rgb)
     }
 
     @JvmOverloads
@@ -105,7 +105,7 @@ object Render2D {
     ) {
         ctx.guiRenderState.addGuiElement(
             QuadRenderState(
-                RenderPipelines.GUI,
+                GuiPipeline.DEFAULT,
                 ctx.pose(),
                 x, y,
                 x + width, y + height,
@@ -190,7 +190,7 @@ object Render2D {
         dy *= f
         ctx.guiRenderState.addGuiElement(
             QuadRenderState(
-                RenderPipelines.GUI,
+                GuiPipeline.DEFAULT,
                 mat,
                 x1 + dx, y1 + dy,
                 x1 - dx, y1 - dy,
@@ -222,7 +222,7 @@ object Render2D {
     }
 
     object Mouse {
-        val x get() = mouse.xpos() * customScaleWidth / max(1, screenWidth)
-        val y get() = mouse.ypos() * customScaleHeight / max(1, screenHeight)
+        val x get() = mouse.xpos * customScaleWidth / max(1, screenWidth)
+        val y get() = mouse.ypos * customScaleHeight / max(1, screenHeight)
     }
 }

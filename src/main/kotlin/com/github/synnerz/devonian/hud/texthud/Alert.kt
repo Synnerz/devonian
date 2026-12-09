@@ -12,7 +12,7 @@ import net.minecraft.sounds.SoundEvents
 import kotlin.math.min
 
 object Alert : StylizedTextHud("internal_devonian_alert") {
-    private val soundEvent = SoundEvents.ANVIL_PLACE
+    private val soundEvent = SoundEvents.ANVIL_LAND
     private var clearTime = 0L
     private var needRescale = false
 

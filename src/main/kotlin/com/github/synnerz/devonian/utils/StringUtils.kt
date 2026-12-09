@@ -108,7 +108,7 @@ object StringUtils {
     private fun parseFormat(_text: Component): String {
         var str = ""
 
-        _text.contents.visit({ style, text ->
+        _text.contents.visitUnbounded({ style, text ->
             val styleFormat = parseStyle(style)
             str += "${styleFormat}$text"
             Optional.empty<Any>()
