@@ -235,7 +235,7 @@ object SlotBinding : Feature(
             once = true
 
             val screen = event.screen as? AbstractContainerScreenAccessor ?: return@on
-            val slot = screen.dv_getHoveredSlot() ?: return@on
+            val slot = screen.dv_getHoveredSlot()?.slot() ?: return@on
             val boundSlots = currentProfile?.slots ?: return@on
 
             if (slot.container !== minecraft.player?.inventory) return@on
@@ -257,7 +257,7 @@ object SlotBinding : Feature(
             currentHeldSlot = null
 
             val screen = event.screen as? AbstractContainerScreenAccessor ?: return@on
-            val slot = screen.dv_getHoveredSlot() ?: return@on
+            val slot = screen.dv_getHoveredSlot()?.slot() ?: return@on
             val boundSlots = currentProfile?.slots ?: return@on
 
             if (slot.container !== minecraft.player?.inventory) return@on
@@ -343,7 +343,7 @@ object SlotBinding : Feature(
             val boundSlots = currentProfile?.slots ?: return@on
             val bound = boundSlots.getOrNull(idx) ?: return@on
 
-            val hovered = (event.screen as AbstractContainerScreenAccessor).dv_getHoveredSlot()
+            val hovered = (event.screen as AbstractContainerScreenAccessor).dv_getHoveredSlot()?.slot()
             val isHoveringBound =
                 hovered != null &&
                 hovered.container === minecraft.player?.inventory &&
@@ -381,6 +381,9 @@ object SlotBinding : Feature(
             val cont = event.container as AbstractContainerScreenAccessor
             val inv = minecraft.player?.inventory
             val boundSlots = currentProfile?.slots ?: return@on
+            // TODO: this probably doesn't work the same way, maybe figure out a way to make it accurate
+            val mouseX = Render2D.Mouse.x
+            val mouseY = Render2D.Mouse.y
 
             event.container.menu.slots.forEach { slot ->
                 if (curr === slot) return@forEach
@@ -408,7 +411,7 @@ object SlotBinding : Feature(
             Render2D.drawLine(
                 event.ctx,
                 curr.x + 8f, curr.y + 8f,
-                (event.mouseX - cont.dv_getLeftPos()).toFloat(), (event.mouseY - cont.dv_getTopPos()).toFloat(),
+                (mouseX - cont.dv_getLeftPos()).toFloat(), (mouseY - cont.dv_getTopPos()).toFloat(),
                 Color.GREEN,
             )
         }.prio = 2
