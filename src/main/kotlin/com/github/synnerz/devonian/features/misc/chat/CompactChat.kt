@@ -140,14 +140,14 @@ class CompactChatComponent(val orig: Component, val times: Int = 0) : PlainTextC
 
     override fun text(): String = " ($times)"
 
-    override fun <T : Any> visit(
+    override fun <T : Any> visitUnbounded(
         styledContentConsumer: FormattedText.StyledContentConsumer<T>,
         style: Style
     ): Optional<T> {
         return styledContentConsumer.accept(style, text())
     }
 
-    override fun <T : Any> visit(contentConsumer: FormattedText.ContentConsumer<T>): Optional<T> {
+    override fun <T : Any> visitUnbounded(contentConsumer: FormattedText.ContentConsumer<T>): Optional<T> {
         return contentConsumer.accept(text())
     }
 

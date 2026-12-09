@@ -4,6 +4,7 @@ import com.github.synnerz.devonian.Devonian;
 import com.github.synnerz.devonian.GameRendererScaleAccessor;
 import com.github.synnerz.devonian.MouseHandlerAccessor;
 import com.github.synnerz.devonian.api.events.*;
+import com.github.synnerz.devonian.utils.render.Render2D;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.platform.Window;
@@ -33,11 +34,13 @@ public abstract class GuiMixin {
             method = "extractRenderState",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V"
+                    target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
             )
     )
-    private void devonian$guiScaleEventPost(Screen instance, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, Operation<Void> original) {
-        boolean cancel = new RenderGuiEvent(instance, mouseX, mouseY, a, graphics).post();
+    private void devonian$guiScaleEventPost(Screen instance, GuiGraphicsExtractor graphics, Operation<Void> original) {
+        var mouseX = (int) Render2D.Mouse.INSTANCE.getX();
+        var mouseY = (int) Render2D.Mouse.INSTANCE.getY();
+        boolean cancel = new RenderGuiEvent(instance, mouseX, mouseY, graphics).post();
 
         Minecraft mc = Devonian.INSTANCE.getMinecraft();
         GuiGraphicsExtractor scaledGraphics = graphics;
@@ -79,9 +82,9 @@ public abstract class GuiMixin {
 
         if (cancel) return;
 
-        original.call(instance, scaledGraphics, mouseX, mouseY, a);
+        original.call(instance, graphics);
 
-        new PostRenderGuiEvent(instance, mouseX, mouseY, a, graphics).post();
+        new PostRenderGuiEvent(instance, mouseX, mouseY, graphics).post();
 
         if (scale == -1) return;
 

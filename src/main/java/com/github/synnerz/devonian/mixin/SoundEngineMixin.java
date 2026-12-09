@@ -6,7 +6,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.Options;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,7 +20,7 @@ public class SoundEngineMixin {
     private float devonian$onSoundEnginePlay(float f, SoundSource soundSource, Operation<Float> original) {
         var que = CustomSounds.INSTANCE.getQueued();
         if (que != null) {
-            return Mth.clamp(que.volume, 0.0f, 10.0f) * Mth.clamp(this.options.getFinalSoundSourceVolume(soundSource), 0.0F, 10.0F);
+            return Math.clamp(que.volume, 0.0f, 10.0f) * Math.clamp(this.options.getFinalSoundSourceVolume(soundSource), 0.0F, 10.0F);
         }
         return original.call(f, soundSource);
     }

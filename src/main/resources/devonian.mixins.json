@@ -63,7 +63,6 @@
     "accessor.ChatComponentAccessor",
     "accessor.ClientTextTooltipAccessor",
     "accessor.GameRendererAccessor",
-    "accessor.GlDeviceAccessor",
     "accessor.GuiGraphicsExtractorAccessor",
     "accessor.HeartTypeAccessor",
     "accessor.HudAccessor",

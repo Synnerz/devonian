@@ -18,7 +18,7 @@ public class EffectsInInventoryMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void devonian$onInventoryEffects(GuiGraphicsExtractor graphics, Collection<MobEffectInstance> activeEffects, int x0, int yStep, int mouseX, int mouseY, int maxWidth, CallbackInfo ci) {
+    private void devonian$onInventoryEffects(GuiGraphicsExtractor graphics, Collection<MobEffectInstance> activeEffects, int x0, int yStep, int maxWidth, CallbackInfo ci) {
         if (!HideInventoryEffects.INSTANCE.isEnabled()) return;
         ci.cancel();
     }

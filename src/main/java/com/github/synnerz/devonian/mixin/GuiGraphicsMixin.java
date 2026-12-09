@@ -73,7 +73,7 @@ public abstract class GuiGraphicsMixin {
     }
 
     @Inject(method = "tooltip", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;popMatrix()Lorg/joml/Matrix3x2fStack;", remap = false))
-    private void devonian$onPostRenderTooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
+    private void devonian$onPostRenderTooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, int linesBeforeExtraSpace, CallbackInfo ci) {
         if (devonian$pushed) {
             pose().popMatrix();
             devonian$pushed = false;
@@ -81,11 +81,11 @@ public abstract class GuiGraphicsMixin {
     }
 
     @Inject(
-        method = "setTooltipForNextFrameInternal(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZZ)V",
+        method = "setTooltipForNextFrameInternal(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZI)V",
         at = @At("HEAD"),
         cancellable = true
     )
-    private void devonian$renderTooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, boolean replaceExisting, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
+    private void devonian$renderTooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, boolean replaceExisting, int linesBeforeExtraSpace, CallbackInfo ci) {
         if (new TooltipRenderEvent(lines instanceof ArrayList<?> ? lines : new ArrayList<>(lines), xo, yo).post()) ci.cancel();
     }
 }

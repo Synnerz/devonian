@@ -18,3 +18,4 @@ accessible class net/minecraft/client/gui/components/ChatComponent$AlphaCalculat
 accessible field net/minecraft/client/MouseHandler xpos D
 accessible field net/minecraft/client/MouseHandler ypos D
 accessible method net/minecraft/client/gui/screens/social/EntityPortraitWidget extractRenderState (Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+accessible field net/minecraft/commands/CommandBox dispatcher Lcom/mojang/brigadier/CommandDispatcher;

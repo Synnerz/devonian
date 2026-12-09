@@ -26,7 +26,7 @@ public class PlayerTabOverlayMixin {
     }
 
     @WrapOperation(
-            method = "extractRenderState",
+            method = "extractContents",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/components/PlayerFaceExtractor;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;IIIZZI)V"

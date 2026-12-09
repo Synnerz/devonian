@@ -2,8 +2,8 @@ package com.github.synnerz.devonian.mixin;
 
 import com.github.synnerz.devonian.features.misc.Fullbright;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.mojang.blaze3d.pipeline.GlslCompiler;
 import com.mojang.renderpearl.api.pipeline.ShaderType;
-import com.mojang.renderpearl.frontend.shaders.GlslCompiler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;

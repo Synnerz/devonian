@@ -3,13 +3,11 @@ package com.github.synnerz.devonian.mixin;
 import com.github.synnerz.devonian.features.misc.chat.CommandAliases;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.client.gui.components.CommandSuggestions;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.SuggestionBox;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -19,22 +17,23 @@ public class CommandSuggestionsMixin {
             method = "updateCommandInfo",
             at = @At(
                     value = "INVOKE",
-                    target = "Lcom/mojang/brigadier/CommandDispatcher;parse(Lcom/mojang/brigadier/StringReader;Ljava/lang/Object;)Lcom/mojang/brigadier/ParseResults;"
+                    target = "Lnet/minecraft/commands/SuggestionBox;parse(Lcom/mojang/brigadier/StringReader;Lnet/minecraft/commands/suggestions/SuggestionContext;)Lnet/minecraft/commands/SuggestionBox$Result;"
             )
     )
-    private ParseResults<ClientSuggestionProvider> devonian$onUpdateCommandInfo(
-            CommandDispatcher<ClientSuggestionProvider> instance, StringReader command, Object source,
-            Operation<ParseResults<ClientSuggestionProvider>> original,
-            @Local(name = "commands") CommandDispatcher<ClientSuggestionProvider> cmd
+    private SuggestionBox.Result devonian$onUpdateCommandInfo(
+            SuggestionBox instance,
+            StringReader commandReader,
+            SuggestionContext context,
+            Operation<SuggestionBox.Result> original
     ) {
         var aliases = CommandAliases.INSTANCE.getAliases();
         if (!aliases.isEmpty()) {
             aliases.forEach((alias) -> {
-                cmd.register(LiteralArgumentBuilder.literal(alias));
+                instance.dispatcher.register(LiteralArgumentBuilder.literal(alias));
             });
-            return instance.parse(command, (ClientSuggestionProvider) source);
+            return instance.parse(commandReader, context);
         }
 
-        return original.call(instance, command, source);
+        return original.call(instance, commandReader, context);
     }
 }

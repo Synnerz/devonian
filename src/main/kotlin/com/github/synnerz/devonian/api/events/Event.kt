@@ -342,7 +342,6 @@ class EntityDeathEvent(
 
 class RenderOverlayEvent(
     val ctx: GuiGraphicsExtractor,
-    val tickCounter: DeltaTracker
 ) : Event
 
 class RenderTickEvent : Event
@@ -508,8 +507,6 @@ class MiddleClickItemEvent(
 
 @Ordered class PostRenderSlotsEvent(
     val ctx: GuiGraphicsExtractor,
-    val mouseX: Int,
-    val mouseY: Int,
     val container: AbstractContainerScreen<*>,
 ) : Event
 
@@ -561,7 +558,6 @@ class RenderGuiEvent(
     val screen: Screen,
     val x: Int,
     val y: Int,
-    val pticks: Float,
     val ctx: GuiGraphicsExtractor
 ) : CancellableEvent()
 
@@ -569,7 +565,6 @@ class PostRenderGuiEvent(
     val screen: Screen,
     val x: Int,
     val y: Int,
-    val pticks: Float,
     val ctx: GuiGraphicsExtractor
 ) : Event
 
@@ -585,9 +580,6 @@ class PostRenderGuiEvent(
 
 class ContainerRenderEvent(
     val screen: ContainerScreen,
-    val x: Int,
-    val y: Int,
-    val pticks: Float,
     val ctx: GuiGraphicsExtractor
 ) : CancellableEvent()
 

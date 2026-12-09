@@ -41,11 +41,29 @@ object ScreenUtils {
 
     fun cursorSlot(screen: Screen): Slot? {
         if (!(screen is InventoryScreen || screen is ContainerScreen)) return null
-        val accessor = screen as AbstractContainerScreenAccessor
 
-        return accessor.dv_getSlotAtPos(
+        return slotAtPos(
             Render2D.Mouse.x,
             Render2D.Mouse.y,
+            screen,
         )
+    }
+
+    fun slotAtPos(mx: Double, my: Double)
+        = Devonian.minecraft.gui.screen()?.let { slotAtPos(mx, my, it) }
+
+    fun slotAtPos(mx: Double, my: Double, screen: Screen): Slot? {
+        val acc = screen as? AbstractContainerScreenAccessor ?: return null
+        val slotGroups = acc.dv_getSlotGroups()
+
+        slotGroups.forEach { slotGroup ->
+            slotGroup.children().forEach { slotWidget ->
+                if (!slotWidget.isMouseOver(mx, my)) return@forEach
+
+                return slotWidget.slot()
+            }
+        }
+
+        return null
     }
 }

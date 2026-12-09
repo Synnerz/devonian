@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(Hud.class)
 public interface HudAccessor {
-    @Accessor("random")
+    @Accessor("healthExtractionRandom")
     RandomSource dv_getRandom();
 
     @Invoker("extractHeart")

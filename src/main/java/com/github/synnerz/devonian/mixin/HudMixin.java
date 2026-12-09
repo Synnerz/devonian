@@ -10,18 +10,17 @@ import com.github.synnerz.devonian.utils.render.states.TexturedQuadRenderState;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.CameraType;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.contextualbar.ContextualBar;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.resources.metadata.gui.GuiSpriteScaling;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -59,7 +58,7 @@ public class HudMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void devonian$renderStatusOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void devonian$renderStatusOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!HidePotionEffectOverlay.INSTANCE.isEnabled()) return;
         ci.cancel();
     }
@@ -68,12 +67,12 @@ public class HudMixin {
             method = "extractRenderState",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/Hud;extractBossOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V",
+                    target = "Lnet/minecraft/client/gui/Hud;extractBossOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
                     shift = At.Shift.AFTER
             )
     )
-    private void devonian$onRenderOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        new RenderOverlayEvent(graphics, deltaTracker).post();
+    private void devonian$onRenderOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        new RenderOverlayEvent(graphics).post();
     }
 
     @Inject(
@@ -136,20 +135,20 @@ public class HudMixin {
             method = "extractCrosshair",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
                     ordinal = 0
             )
     )
     private void devonian$centeredCrosshair(
-            GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original
+            GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original
     ) {
         if (!CenteredCrosshair.INSTANCE.isEnabled()) {
-            original.call(instance, renderPipeline, location, x, y, width, height);
+            original.call(instance, guiPipeline, location, x, y, width, height);
             return;
         }
         GuiGraphicsExtractorAccessor accessor = (GuiGraphicsExtractorAccessor) instance;
         TextureAtlasSprite sprite = accessor.dv_getGuiSprites().getSprite(location);
-        AbstractTexture tex = minecraft.getTextureManager().getTexture(
+        TextureHandle tex = minecraft.getTextureManager().getTexture(
                 accessor.dv_getGuiSprites().getSprite(location).atlasLocation()
         );
         GuiSpriteScaling scaling = GuiGraphicsExtractorAccessor.dv_getSpriteScaling(sprite);
@@ -161,7 +160,7 @@ public class HudMixin {
 
         instance.guiRenderState.addGuiElement(
                 new TexturedQuadRenderState(
-                        renderPipeline,
+                        guiPipeline,
                         texture,
                         mat,
                         (instance.guiWidth() - 15) / 2f,
@@ -205,7 +204,7 @@ public class HudMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void devonian$onRenderHotbarSlot(GuiGraphicsExtractor graphics, int x, int y, DeltaTracker deltaTracker, Player player, ItemStack itemStack, int seed, CallbackInfo ci) {
+    private void devonian$onRenderHotbarSlot(GuiGraphicsExtractor graphics, int x, int y, Player player, ItemStack itemStack, int seed, CallbackInfo ci) {
         if (new RenderHotbarSlotEvent(itemStack, x, y, graphics).post()) ci.cancel();
     }
 
@@ -217,7 +216,7 @@ public class HudMixin {
                     shift = At.Shift.AFTER
             )
     )
-    private void devonian$onPostRenderHotbarSlot(GuiGraphicsExtractor graphics, int x, int y, DeltaTracker deltaTracker, Player player, ItemStack itemStack, int seed, CallbackInfo ci) {
+    private void devonian$onPostRenderHotbarSlot(GuiGraphicsExtractor graphics, int x, int y, Player player, ItemStack itemStack, int seed, CallbackInfo ci) {
         new PostRenderHotbarSlotEvent(itemStack, x, y, graphics).post();
     }
 
@@ -310,7 +309,7 @@ public class HudMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void devonian$onRenderItemHotbar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void devonian$onRenderItemHotbar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (HideHotbar.INSTANCE.isEnabled()) ci.cancel();
     }
 
@@ -330,26 +329,25 @@ public class HudMixin {
             method = "extractHotbarAndDecorations",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+                    target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
             )
     )
-    private void devonian$onExperienceBackgroundRender(ContextualBar instance, GuiGraphicsExtractor guiGraphicsExtractor, DeltaTracker deltaTracker, Operation<Void> original) {
+    private void devonian$onExperienceBackgroundRender(ContextualBar instance, GuiGraphicsExtractor guiGraphicsExtractor, Operation<Void> original) {
         if (HideExperience.INSTANCE.isEnabled() && HideExperience.INSTANCE.getSETTING_REMOVE_BAR().get()) return;
-        original.call(instance, guiGraphicsExtractor, deltaTracker);
+        original.call(instance, guiGraphicsExtractor);
     }
 
     @WrapOperation(
             method = "extractChat",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/components/ChatComponent;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V"
+                    target = "Lnet/minecraft/client/gui/components/ChatComponent;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V"
             )
     )
-    private void devonian$onRenderChat(ChatComponent instance, GuiGraphicsExtractor graphics, Font font, int ticks, int mouseX, int mouseY, ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions, Operation<Void> original) {
+    private void devonian$onRenderChat(ChatComponent instance, GuiGraphicsExtractor graphics, Font font, int ticks, ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions, Operation<Void> original) {
         original.call(
                 instance, graphics,
                 font, ticks,
-                mouseX, mouseY,
                 PeekChatKeybind.INSTANCE.isPeeking()
                         ? ChatComponent.DisplayMode.FOREGROUND
                         : displayMode,

@@ -70,7 +70,7 @@ public class ItemInHandRendererMixin {
     }
 
     @Inject(
-        method = "renderPlayerHand",
+        method = "submitPlayerHand",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;getRenderer(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;")
     )
     private void devonian$itemAnimations1(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, HumanoidArm arm, PlayerRenderState playerState, CallbackInfo ci) {
@@ -87,8 +87,8 @@ public class ItemInHandRendererMixin {
     }
 
     @Inject(
-        method = "renderMapHand",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer;renderPlayerHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/world/entity/HumanoidArm;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;)V")
+        method = "submitMapHand",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer;submitPlayerHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/world/entity/HumanoidArm;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;)V")
     )
     private void devonian$itemAnimations3(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, HumanoidArm arm, PlayerRenderState playerState, CallbackInfo ci) {
         if (!ItemAnimations.INSTANCE.affectMap()) return;
@@ -96,10 +96,10 @@ public class ItemInHandRendererMixin {
     }
 
    @Inject(
-       method = "renderMap",
+       method = "submitMap",
        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitCustomGeometry(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;)V")
    )
-   private void devonian$itemAnimations4(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, ItemStack itemStack, boolean mainHand, FirstPersonHandsAndItemsRenderState state, CallbackInfo ci) {
+   private void devonian$itemAnimations4(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, boolean mainHand, FirstPersonHandsAndItemsRenderState state, CallbackInfo ci) {
        if (!ItemAnimations.INSTANCE.isEnabled()) return;
        if (!ItemAnimations.INSTANCE.affectMap()) return;
        poseStack.translate(64f, 64f, 0f);
@@ -108,34 +108,34 @@ public class ItemInHandRendererMixin {
    }
 
     @ModifyVariable(
-        method = "renderPlayerArm",
+        method = "positionArmPreSwing",
         at = @At(value = "STORE"),
-        ordinal = 4
+        ordinal = 0
     )
     private float devonian$itemAnimations5(float f) {
         return ItemAnimations.INSTANCE.disableSwingTranslation() ? 0f : f;
     }
 
     @ModifyVariable(
-        method = "renderPlayerArm",
+        method = "positionArmPreSwing",
         at = @At(value = "STORE"),
-        ordinal = 5
+        ordinal = 1
     )
     private float devonian$itemAnimations6(float f) {
         return ItemAnimations.INSTANCE.disableSwingTranslation() ? 0f : f;
     }
 
     @ModifyVariable(
-        method = "renderPlayerArm",
+        method = "positionArmPreSwing",
         at = @At(value = "STORE"),
-        ordinal = 6
+        ordinal = 2
     )
     private float devonian$itemAnimations7(float f) {
         return ItemAnimations.INSTANCE.disableSwingTranslation() ? 0f : f;
     }
 
     @WrapOperation(
-        method = "renderTwoHandedMap",
+        method = "submitTwoHandedMap",
         at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V", ordinal = 0)
     )
     private void devonian$itemAnimations8(PoseStack instance, float f, float g, float h, Operation<Void> original) {
@@ -144,7 +144,7 @@ public class ItemInHandRendererMixin {
     }
 
     @WrapOperation(
-        method = "renderOneHandedMap",
+        method = "submitOneHandedMap",
         at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V", ordinal = 2)
     )
     private void devonian$itemAnimations9(PoseStack instance, float f, float g, float h, Operation<Void> original) {
@@ -153,7 +153,7 @@ public class ItemInHandRendererMixin {
     }
 
     @WrapOperation(
-        method = "swingArm",
+        method = "swingArmWithItem",
         at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V")
     )
     private void devonian$itemAnimations10(PoseStack instance, float f, float g, float h, Operation<Void> original) {
