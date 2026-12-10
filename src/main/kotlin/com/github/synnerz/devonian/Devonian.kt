@@ -8,6 +8,7 @@ import com.github.synnerz.devonian.api.dungeon.PartyFinderListener
 import com.github.synnerz.devonian.api.dungeon.DungeonStages
 import com.github.synnerz.devonian.api.events.ChatEvent
 import com.github.synnerz.devonian.api.events.garden.GardenEvents
+import com.github.synnerz.devonian.api.events.slayers.SlayerEvents
 import com.github.synnerz.devonian.api.kuudra.KuudraEvents
 import com.github.synnerz.devonian.commands.DevonianCommand
 import com.github.synnerz.devonian.config.Config
@@ -488,6 +489,7 @@ object Devonian : ClientModInitializer {
         PreventItem.initialize()
         Dungeons.initialize()
         GardenEvents.initialize()
+        SlayerEvents.initialize()
         KuudraEvents.initialize()
         HypixelModApi.initialize()
         Party.initialize()
