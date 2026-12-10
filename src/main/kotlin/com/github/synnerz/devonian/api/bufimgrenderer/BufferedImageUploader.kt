@@ -6,16 +6,21 @@ import com.github.synnerz.devonian.api.events.PostClientInitEvent
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.renderpearl.api.GpuFormat
 import com.mojang.renderpearl.api.textures.FilterMode
+import com.mojang.renderpearl.api.textures.GpuSampler
 import com.mojang.renderpearl.api.textures.GpuTexture
+import com.mojang.renderpearl.api.textures.GpuTextureView
 import net.minecraft.client.renderer.texture.TextureManager
 import net.minecraft.resources.Identifier
 import java.awt.image.BufferedImage
 import javax.imageio.ImageIO
 
-class BufferedImageUploader(val name: String) : AbstractTexture() {
+class BufferedImageUploader(val name: String)/* : AbstractTexture()*/ {
     var w: Int = 0
     var h: Int = 0
     var hasImg = false
+    var texture: GpuTexture? = null
+    var sampler: GpuSampler? = null
+    var textureView: GpuTextureView? = null
 
     private val bimgFactory by lazy { BufferedImageFactory() }
 
@@ -23,16 +28,16 @@ class BufferedImageUploader(val name: String) : AbstractTexture() {
         w = img.width
         h = img.height
 
-        val device = RenderSystem.getDevice()
-        texture = device.createTexture(
-            name,
-            GpuTexture.USAGE_COPY_DST or GpuTexture.USAGE_TEXTURE_BINDING,
-            GpuFormat.RGBA8_UNORM,
-            w, h,
-            1, 1,
-        )
-        sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)
-        textureView = device.createTextureView(texture!!, 0, 1)
+//        val device = RenderSystem.getDevice()
+//        texture = device.createTexture(
+//            name,
+//            GpuTexture.USAGE_COPY_DST or GpuTexture.USAGE_TEXTURE_BINDING,
+//            GpuFormat.RGBA8_UNORM,
+//            w, h,
+//            1, 1,
+//        )
+//        sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)
+//        textureView = device.createTextureView(texture!!, 0, 1)
     }
 
     private fun uploadImpl(img: BufferedImage) {
@@ -56,7 +61,7 @@ class BufferedImageUploader(val name: String) : AbstractTexture() {
         }
 
         hasImg = true
-        RenderSystem.getDevice().createCommandEncoder().writeToTexture(texture!!, img.backing)
+//        RenderSystem.getDevice().createCommandEncoder().writeToTexture(texture!!, img.backing)
 
         img.backing.close()
     }
@@ -70,15 +75,15 @@ class BufferedImageUploader(val name: String) : AbstractTexture() {
         // ignore intellij it lies
         @Suppress("RedundantNullableReturnType")
         val texMng: TextureManager? = Devonian.minecraft.textureManager
-        if (texMng != null) texMng.register(mcid, this)
-        else EventBus.on<PostClientInitEvent> { event ->
-            event.minecraft.textureManager.register(mcid, this)
-        }
+//        if (texMng != null) texMng.register(mcid, this)
+//        else EventBus.on<PostClientInitEvent> { event ->
+//            event.minecraft.textureManager.register(mcid, this)
+//        }
     }
 
     private fun destroy() {
         hasImg = false
-        super.close()
+//        super.close()
     }
 
     companion object {

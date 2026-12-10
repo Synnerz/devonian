@@ -108,30 +108,30 @@ public class ItemInHandRendererMixin {
    }
 
     @ModifyVariable(
-        method = "positionArmPreSwing",
-        at = @At(value = "STORE"),
-        ordinal = 0
+            method = "positionArmPreSwing",
+            at = @At(value = "STORE"),
+            name = "xSwingPosition"
     )
-    private float devonian$itemAnimations5(float f) {
-        return ItemAnimations.INSTANCE.disableSwingTranslation() ? 0f : f;
+    private float devonian$itemAnimations5(float xSwingPosition) {
+        return ItemAnimations.INSTANCE.disableSwingTranslation() ? 0f : xSwingPosition;
     }
 
     @ModifyVariable(
-        method = "positionArmPreSwing",
-        at = @At(value = "STORE"),
-        ordinal = 1
+            method = "positionArmPreSwing",
+            at = @At(value = "STORE"),
+            name = "ySwingPosition"
     )
-    private float devonian$itemAnimations6(float f) {
-        return ItemAnimations.INSTANCE.disableSwingTranslation() ? 0f : f;
+    private float devonian$itemAnimations6(float ySwingPosition) {
+        return ItemAnimations.INSTANCE.disableSwingTranslation() ? 0f : ySwingPosition;
     }
 
     @ModifyVariable(
-        method = "positionArmPreSwing",
-        at = @At(value = "STORE"),
-        ordinal = 2
+            method = "positionArmPreSwing",
+            at = @At(value = "STORE"),
+            name = "zSwingPosition"
     )
-    private float devonian$itemAnimations7(float f) {
-        return ItemAnimations.INSTANCE.disableSwingTranslation() ? 0f : f;
+    private float devonian$itemAnimations7(float zSwingPosition) {
+        return ItemAnimations.INSTANCE.disableSwingTranslation() ? 0f : zSwingPosition;
     }
 
     @WrapOperation(

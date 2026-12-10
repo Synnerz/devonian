@@ -19,3 +19,5 @@ accessible field net/minecraft/client/MouseHandler xpos D
 accessible field net/minecraft/client/MouseHandler ypos D
 accessible method net/minecraft/client/gui/screens/social/EntityPortraitWidget extractRenderState (Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
 accessible field net/minecraft/commands/CommandBox dispatcher Lcom/mojang/brigadier/CommandDispatcher;
+accessible field net/minecraft/client/renderer/rendertype/RenderType state Lnet/minecraft/client/renderer/rendertype/RenderSetup;
+accessible field net/minecraft/client/renderer/rendertype/RenderSetup pipelineProvider Ljava/util/function/Function;

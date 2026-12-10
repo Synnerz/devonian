@@ -1120,8 +1120,8 @@ object DungeonMap : HudFeature(
                 u1 = if (i == 0) MARKER_SELF_U1 else MARKER_OTHER_U1
                 v1 = if (i == 0) MARKER_SELF_V1 else MARKER_OTHER_V1
                 maxDy = 2.8f
-                textureView = markerAtlasUploader.textureView
-                sampler = markerAtlasUploader.sampler
+                textureView = markerAtlasUploader.textureView ?: return@forEach
+                sampler = markerAtlasUploader.sampler ?: return@forEach
             }
 
             if (renderNames) {

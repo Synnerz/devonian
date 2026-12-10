@@ -370,12 +370,12 @@ object Render3DVertex {
         if (cachedDrawInfo[batchedType.batchId] != null) return cachedDrawInfo[batchedType.batchId]!!
 
         val renderType = batchedType.type
-        val pipeline = renderType.pipeline()
-        val vertexFormat = pipeline.getVertexFormatBinding(0)
-        val dataType = pipeline.primitiveTopology
+//        val pipeline = renderType.pipeline()
+        val vertexFormat = renderType.format()
+        val dataType = renderType.primitiveTopology()
 
         val drawInfo = vertexBuffer.appendDraw(
-            vertexFormat!!,
+            vertexFormat,
             dataType,
             if (renderType.sortOnUpload()) RenderSystem.getProjectionType().vertexSorting() else null,
         )
@@ -459,43 +459,43 @@ object Render3DVertex {
 
             // type.drawFromBuffer(info)
 
-            RenderSystem
-                .getDevice()
-                .createCommandEncoder()
-                .createRenderPass(
-                    { "Devonian Render Pass for $name" },
-                    colorTarget,
-                    Optional.empty<Vector4fc>(),
-                    depthTarget,
-                    OptionalDouble.empty(),
-                )
-                .use { renderPass ->
-                    renderPass.setPipeline(RenderSystem.getCompiledPipeline(type.pipeline))
-
-                    RenderSystem.bindDefaultUniforms(renderPass)
-                    renderPass.setUniform("DynamicTransforms", type.dynamicTransforms)
-
-                    if (type.scissorState.enabled()) renderPass.enableScissor(
-                        type.scissorState.x(), type.scissorState.y(),
-                        type.scissorState.width(), type.scissorState.height()
-                    )
-                    else renderPass.disableScissor()
-
-                    renderPass.setVertexBuffer(0, info.vertexBuffer.slice())
-                    renderPass.setIndexBuffer(info.indexBuffer(), info.indexType)
-
-                    type.textures.forEach {
-                        renderPass.setUniform(it.name, it.textureView, it.sampler)
-                    }
-
-                    renderPass.drawIndexed(
-                        info.indexCount,
-                        1,
-                        info.firstIndex,
-                        info.baseVertex,
-                        0
-                    )
-                }
+//            RenderSystem
+//                .getDevice()
+//                .createCommandEncoder()
+//                .createRenderPass(
+//                    { "Devonian Render Pass for $name" },
+//                    colorTarget,
+//                    Optional.empty<Vector4fc>(),
+//                    depthTarget,
+//                    OptionalDouble.empty(),
+//                )
+//                .use { renderPass ->
+//                    renderPass.setPipeline(RenderSystem.getCompiledPipeline(type.pipeline))
+//
+//                    RenderSystem.bindDefaultUniforms(renderPass)
+//                    renderPass.setUniform("DynamicTransforms", type.dynamicTransforms)
+//
+//                    if (type.scissorState.enabled()) renderPass.enableScissor(
+//                        type.scissorState.x(), type.scissorState.y(),
+//                        type.scissorState.width(), type.scissorState.height()
+//                    )
+//                    else renderPass.disableScissor()
+//
+//                    renderPass.setVertexBuffer(0, info.vertexBuffer.slice())
+//                    renderPass.setIndexBuffer(info.indexBuffer(), info.indexType)
+//
+//                    type.textures.forEach {
+//                        renderPass.setUniform(it.name, it.textureView, it.sampler)
+//                    }
+//
+//                    renderPass.drawIndexed(
+//                        info.indexCount,
+//                        1,
+//                        info.firstIndex,
+//                        info.baseVertex,
+//                        0
+//                    )
+//                }
         }
         draws.clear()
 

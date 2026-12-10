@@ -153,8 +153,8 @@ public class HudMixin {
         );
         GuiSpriteScaling scaling = GuiGraphicsExtractorAccessor.dv_getSpriteScaling(sprite);
         TextureSetup texture = new TextureSetup(
-                tex.getTextureView(), null, null,
-                tex.getSampler(), null, null
+                tex.textureView(), null, null,
+                tex.sampler(), null, null
         );
         Matrix3x2f mat = new Matrix3x2f(instance.pose());
 

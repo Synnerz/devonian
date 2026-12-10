@@ -136,7 +136,7 @@ abstract class BufferedImageRenderer<T>(val name: String) {
 
     fun dispose() {
         try {
-            uploader.texture.close()
+            uploader.texture?.close()
         } catch (_: IllegalStateException) {}
     }
 
