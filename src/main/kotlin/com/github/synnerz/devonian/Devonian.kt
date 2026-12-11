@@ -19,6 +19,7 @@ import com.github.synnerz.devonian.features.bossbar.BossBarHealth
 import com.github.synnerz.devonian.features.debug.CopyItem
 import com.github.synnerz.devonian.features.debug.CopyScoreboard
 import com.github.synnerz.devonian.features.debug.CopyTablist
+import com.github.synnerz.devonian.features.debug.EntityIdRenderer
 import com.github.synnerz.devonian.features.debug.MousePositionLogger
 import com.github.synnerz.devonian.features.debug.SoundDebugger
 import com.github.synnerz.devonian.features.debug.WAILA
@@ -447,6 +448,7 @@ object Devonian : ClientModInitializer {
             DebugCounter,
             CopyScoreboard,
             CopyTablist,
+            EntityIdRenderer,
         )
     }
 
