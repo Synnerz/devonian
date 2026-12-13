@@ -10,6 +10,7 @@ import kotlinx.atomicfu.atomic
 
 object SlayerEvents {
     val questStartedRegex = "^  SLAYER QUEST STARTED!$".toRegex()
+    val hasQuestRegex = "^Slayer Quest$".toRegex()
     val bossSpawnedRegex = "^Slay the boss!".toRegex()
     val questCompletedRegex = "^Boss slain!$".toRegex()
     val questCompletedChatRegex = "^  SLAYER QUEST COMPLETE!$".toRegex()
@@ -26,6 +27,17 @@ object SlayerEvents {
 
     fun initialize() {
         EventBus.on<ScoreboardEvent> { event ->
+            // fallback in case the user started the quest before the mod knows
+            // (meaning as re-launch mid-slayer quest)
+            event.matches(hasQuestRegex)?.let {
+                if (hasQuestActive.value) return@on
+
+                hasQuestActive.value = true
+                QuestStarted().post()
+
+                return@on
+            }
+
             event.matches(questCompletedRegex)?.let {
                 hasQuestActive.value = false
                 QuestCompleted().post()
