@@ -25,6 +25,7 @@ object ChangeCrouchHeight : Feature(
         true,
         "",
         "Use 1.8.9 Crouch Height",
+        searchTags = setOf("sneak", "instant"),
     )
 
     fun getEyeHeight(): Float {
