@@ -16,6 +16,7 @@ object SlayerEvents {
     val questCompletedChatRegex = "^  SLAYER QUEST COMPLETE!$".toRegex()
     val questCompletedNoAutoStart = "^  NICE! SLAYER BOSS SLAIN!$".toRegex()
     val questFailedChatRegex = "^  SLAYER QUEST FAILED!$".toRegex()
+    val slayerCocoonedSpawnRegex = "^  YOU COCOONED YOUR SLAYER BOSS$".toRegex()
     var hasQuestActive = atomic(false)
 
     class QuestStarted : Event
@@ -54,6 +55,13 @@ object SlayerEvents {
             event.matches(questStartedRegex)?.let {
                 hasQuestActive.value = true
                 QuestStarted().post()
+
+                return@on
+            }
+
+            event.matches(slayerCocoonedSpawnRegex)?.let {
+                hasQuestActive.value = true
+                BossSpawned().post()
 
                 return@on
             }
