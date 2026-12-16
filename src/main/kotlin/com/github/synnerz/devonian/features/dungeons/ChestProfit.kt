@@ -72,7 +72,9 @@ object ChestProfit : TextHudFeature(
 
         on<CroesusListener.LoadedChestItems> { event ->
             currentChest = event.chest
-            oldChests = (oldChests + event.chest).sortedByDescending {
+            oldChests = (oldChests.toMutableList().also {
+                it.removeIf { it.type == event.chest.type }
+            }.toList() + event.chest).sortedByDescending {
                 it.totalProfit(!SETTING_USE_ESSENCE_PROFIT.get())
             }
             updateLines.value = true
