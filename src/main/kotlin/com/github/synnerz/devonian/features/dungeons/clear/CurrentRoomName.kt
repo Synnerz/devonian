@@ -19,10 +19,17 @@ object CurrentRoomName : TextHudFeature(
         return super.createRequirements() + listOf(DungeonStages.Clear.hasFinishedState.map(Boolean::not))
     }
 
+    private val SETTING_DISPLAY_ROOM = addSwitch(
+        "displayRoom",
+        true,
+        "Whether to display the \"Room:\" part on the hud",
+        "Display \"Room:\"",
+    )
+
     override fun initialize() {
         on<TickEvent> {
             val currentRoom = DungeonScanner.currentRoom ?: return@on
-            setLine("&bRoom&f: &a${currentRoom.name?.replace("\u200B", "") ?: "Unknown"}")
+            setLine("${if (SETTING_DISPLAY_ROOM.get()) "&bRoom&f: " else ""}&a${currentRoom.name?.replace("\u200B", "") ?: "Unknown"}")
         }
 
         on<RenderOverlayEvent> {
@@ -30,5 +37,5 @@ object CurrentRoomName : TextHudFeature(
         }
     }
 
-    override fun getEditText(): List<String> = listOf("&bRoom&f: &aEntrance")
+    override fun getEditText(): List<String> = listOf("${if (SETTING_DISPLAY_ROOM.get()) "&bRoom&f: " else ""}&aEntrance")
 }
