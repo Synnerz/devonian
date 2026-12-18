@@ -30,6 +30,12 @@ object BookCombineHelper : Feature(
                 "(right clicking will override this)",
         "Avoid Combining Wrong"
     )
+    private val SETTING_COMBINE_KEY = addKeybind(
+        "combineKey",
+        -1,
+        "When pressed sends a click to the anvil slot to combine books",
+        "Combine Keybind",
+    )
     private val WRONG_CLICK_SOUND = SoundEvents.NOTE_BLOCK_BASS
     private var inAnvil = false
     private val books = mutableListOf<BookSlot?>()
@@ -129,6 +135,22 @@ object BookCombineHelper : Feature(
                 1f, 0.5f,
             )
         }.setEnabled(SETTING_AVOID_COMBINE_WRONG.state)
+
+        on<GuiKeyDownEvent> { event ->
+            if (SETTING_COMBINE_KEY.get() == -1 || !inAnvil) return@on
+            if (!SETTING_COMBINE_KEY.onKeyPress(event.key)) return@on
+
+            event.cancel()
+            ScreenUtils.click(22)
+        }
+
+        on<GuiClickEvent> { event ->
+            if (SETTING_COMBINE_KEY.get() == -1 || !inAnvil) return@on
+            if (!SETTING_COMBINE_KEY.onMousePress(event.mbtn)) return@on
+
+            event.cancel()
+            ScreenUtils.click(22)
+        }
     }
 
     fun reset() {
