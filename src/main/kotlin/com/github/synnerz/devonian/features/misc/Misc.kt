@@ -203,7 +203,9 @@ object FixBowPull : Feature(
         "SCORPION_BOW",
         "ITEM_SPIRIT_BOW",
         "MOSQUITO_BOW",
+        "STARRED_MOSQUITO_BOW",
         "TERMINATOR",
+        "STARRED_TERMINATOR",
     )
     private var sbId: String? = null
 
