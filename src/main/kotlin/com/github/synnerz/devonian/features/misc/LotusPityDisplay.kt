@@ -21,7 +21,7 @@ object LotusPityDisplay : TextHudFeature(
     private const val KEY_NAME = "FrogPity"
     private val trophyFrogsRegex = "^ ([●○]+) ([\\w ]+) $".toRegex()
     private val pityProgressRegex = "^Progress to (GOLD|DIAMOND): (\\d+)/(\\d+)$".toRegex()
-    private val trophyCaughtRegex = "^♔ TROPHY FROG! You caught an? ([\\w ]+) (BRONZE|SILVER|GOLD|DIAMOND)!$".toRegex()
+    private val trophyCaughtRegex = "^♔ TROPHY FROG! You caught a?n? ?([\\w ]+) (BRONZE|SILVER|GOLD|DIAMOND)!$".toRegex()
     private val trophyCaughtMultiRegex = "^♔ TROPHY FROG! You caught ([\\w ]+) (BRONZE|SILVER|GOLD|DIAMOND) x(\\d+)!$".toRegex()
     private val pityCount = mutableListOf<PityFrog>()
     private val trophyFrogs = mutableMapOf<String, Pair<Int, String>>()
