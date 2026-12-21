@@ -27,6 +27,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant
+import net.minecraft.client.input.InputQuirks
 import org.joml.Matrix3x2f
 import java.awt.Color
 
@@ -191,8 +192,14 @@ object Searchbar : HudFeature(
 
         on<GuiKeyDownEvent> { event ->
             if (event.screen !is AbstractContainerScreen<*>) return@on
-            if ((event.event.modifiers and 2) != 0 && event.key == InputConstants.KEY_F)
-                uiContainer.focused = true
+            if (
+                (event.event.modifiers and InputQuirks.EDIT_SHORTCUT_KEY_MODIFIER) != 0 &&
+                event.key == InputConstants.KEY_F &&
+                !input.focused
+            ) {
+                uiContainer.focus()
+                input.focus()
+            }
             if (!uiContainer.focused) return@on
 
             uiContainer.handleKeyInput(event.key, event.scanCode)
