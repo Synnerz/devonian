@@ -25,11 +25,17 @@ object CurrentRoomName : TextHudFeature(
         "Whether to display the \"Room:\" part on the hud",
         "Display \"Room:\"",
     )
+    private val SETTING_DISPLAY_PREFIX = addTextInput(
+        "displayPrefix",
+        "Room: ",
+        "The prefix before the room name (\"Display Room\" must be enabled)",
+        "Display Prefix",
+    )
 
     override fun initialize() {
         on<TickEvent> {
             val currentRoom = DungeonScanner.currentRoom ?: return@on
-            setLine("${if (SETTING_DISPLAY_ROOM.get()) "&bRoom&f: " else ""}&a${currentRoom.name?.replace("\u200B", "") ?: "Unknown"}")
+            setLine("${prefix()}&a${currentRoom.name?.replace("\u200B", "") ?: "Unknown"}")
         }
 
         on<RenderOverlayEvent> {
@@ -37,5 +43,11 @@ object CurrentRoomName : TextHudFeature(
         }
     }
 
-    override fun getEditText(): List<String> = listOf("${if (SETTING_DISPLAY_ROOM.get()) "&bRoom&f: " else ""}&aEntrance")
+    override fun getEditText(): List<String> = listOf("${prefix()}&aEntrance")
+
+    private fun prefix(): String {
+        if (SETTING_DISPLAY_ROOM.get()) return ""
+
+        return SETTING_DISPLAY_PREFIX.get()
+    }
 }
