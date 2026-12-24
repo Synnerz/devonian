@@ -5,13 +5,17 @@ import com.github.synnerz.devonian.api.ItemUtils
 import com.github.synnerz.devonian.api.Location
 import com.github.synnerz.devonian.api.events.PrePacketSentEvent
 import com.github.synnerz.devonian.api.events.RenderTickEvent
+import com.github.synnerz.devonian.api.events.TickEvent
 import com.github.synnerz.devonian.api.events.WorldChangeEvent
 import com.github.synnerz.devonian.config.Categories
 import com.github.synnerz.devonian.features.Feature
 import net.minecraft.network.chat.Component
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket
 import org.lwjgl.glfw.GLFW
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.item.ItemStack
 import java.awt.Color
+import java.lang.ref.WeakReference
 
 object RemoveFallingBlocks : Feature("removeFallingBlocks", category = Categories.VANILLA_TWEAKS, subcategory = "Hider")
 object RemoveFireOverlay : Feature("removeFireOverlay", category = Categories.VANILLA_TWEAKS, subcategory = "Hider")
@@ -207,6 +211,7 @@ object FixBowPull : Feature(
         "TERMINATOR",
         "STARRED_TERMINATOR",
     )
+    private var lastItemStack = WeakReference<ItemStack?>(null)
     private var sbId: String? = null
 
     override fun initialize() {
@@ -215,7 +220,18 @@ object FixBowPull : Feature(
             if (packet !is ServerboundSetCarriedItemPacket) return@on
             val player = minecraft.player ?: return@on
 
-            sbId = ItemUtils.skyblockId(player.inventory.getItem(packet.slot))
+            val itemStack = player.inventory.getItem(packet.slot)
+            lastItemStack = WeakReference(itemStack)
+            sbId = ItemUtils.skyblockId(itemStack)
+        }
+
+        on<TickEvent> {
+            val player = minecraft.player ?: return@on
+
+            val itemStack = player.getItemInHand(InteractionHand.MAIN_HAND)
+            if (itemStack == lastItemStack.get()) return@on
+
+            sbId = ItemUtils.skyblockId(itemStack)
         }
 
         on<RenderTickEvent> {
@@ -228,6 +244,7 @@ object FixBowPull : Feature(
 
     override fun onWorldChange(event: WorldChangeEvent) {
         sbId = null
+        lastItemStack = WeakReference(null)
     }
 }
 object DisableHotbarScrolling : Feature(
