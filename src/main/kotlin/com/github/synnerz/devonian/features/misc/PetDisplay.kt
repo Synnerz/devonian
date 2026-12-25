@@ -537,6 +537,8 @@ object PetDisplay : TextHudFeature(
 
             event.ctx.fill(x, y, x + 16, y + 16, backgroundSlotColor.rgb)
             Render2D.drawWireRect(event.ctx, x, y, 16, 16, borderSlotColor)
+            if (currentPet?.componentLore == null) return@on
+
             event.ctx.fakeItem(item, x, y)
         }.setEnabled(
             SETTING_INVENTORY_DISPLAY.state.zip(
