@@ -79,26 +79,26 @@ object PetDisplay : TextHudFeature(
 
     // https://regex101.com/r/yLlhXf/1
     // 1: pet name, 2: skin
-    private val equippedPetRegex = "^You summoned your (?:\\[Lvl \\d+] )?([\\w\\s]+)( ✦)?!$".toRegex()
+    private val equippedPetRegex = "^You summoned your (?:\\[Lvl \\d+] )?([\\w\\s-]+)( ✦)?!$".toRegex()
     // 1: color code, 2: pet name, 3: skin
-    private val formattedEquippedPetRegex = "^§r§aYou summoned your (?:§r§7\\[Lvl \\d+] )?§r((?:§.)*)([\\w\\s]+)(?:§r((?:§.)* ✦))?§r§a!$".toRegex()
+    private val formattedEquippedPetRegex = "^§r§aYou summoned your (?:§r§7\\[Lvl \\d+] )?§r((?:§.)*)([\\w\\s-]+)(?:§r((?:§.)* ✦))?§r§a!$".toRegex()
     // 1: level, 2: cosmetic level, 3: color code, 4: pet name, 5: skin
-    private val autoPetRuleRegex = "^§cAutopet §eequipped your §7\\[Lvl (\\d+)](?: §8\\[§\\w([\\dkmb.,]+)§?8?§\\w[✦⚔]§8])? ((?:§.)*)([\\w\\s]+)((?:§.)* (?:§.)*✦)?§e! §a§lVIEW RULE$".toRegex()
+    private val autoPetRuleRegex = "^§cAutopet §eequipped your §7\\[Lvl (\\d+)](?: §8\\[§\\w([\\dkmb.,]+)§?8?§\\w[✦⚔]§8])? ((?:§.)*)([\\w\\s-]+)((?:§.)* (?:§.)*✦)?§e! §a§lVIEW RULE$".toRegex()
     // 1: pet name, 2: skin
-    private val despawnedPetRegex = "^You despawned your (?:\\[Lvl \\d+] )?([\\w\\s]+)( ✦)?!$".toRegex()
+    private val despawnedPetRegex = "^You despawned your (?:\\[Lvl \\d+] )?([\\w\\s-]+)( ✦)?!$".toRegex()
     // 1: color code, 2: pet name, 3: skin
     // private val formattedDespawnedPetRegex = "^§r§aYou despawned your §r((?:§.)*)([\w\s]+)(?:§r((?:§.)* ✦))?§r§a!$".toRegex()
     // 1: level, 2: cosmetic level, 3: pet name, 4: skin
-    private val tabPetRegex = "^ \\[Lvl (\\d+)](?: \\[(\\d+)✦])? ([\\w\\s]+)( ✦)?$".toRegex()
+    private val tabPetRegex = "^ \\[Lvl (\\d+)](?: \\[(\\d+)✦])? ([\\w\\s-]+)( ✦)?$".toRegex()
     // 1: level, 2: cosmetic level, 3: color code, 4: pet name, 5: skin
-    private val formattedTabPetRegex = "^§r §r§7\\[Lvl (\\d+)](?: §r§8\\[§r§6(\\d+)§r§4✦§r§8])? §r((?:§.)*)([\\w\\s]+)(?:§r((?:§.)* ✦))?$".toRegex()
+    private val formattedTabPetRegex = "^§r §r§7\\[Lvl (\\d+)](?: §r§8\\[§r§6(\\d+)§r§4✦§r§8])? §r((?:§.)*)([\\w\\s-]+)(?:§r((?:§.)* ✦))?$".toRegex()
 
     // https://regex101.com/r/f9xwqQ/3
     private val petsMenuRegex = "^(?:\\((\\d+)/(\\d+)\\) )?Pets$".toRegex()
     // 1: level, 2: cosmetic level, 3: pet name, 4: skin
-    private val petsMenuNameRegex = "^(?:⭐ )?\\[Lvl (\\d+)](?: \\[(\\d+)✦])? ([\\w\\s]+)( ✦)?$".toRegex()
+    private val petsMenuNameRegex = "^(?:⭐ )?\\[Lvl (\\d+)](?: \\[(\\d+)✦])? ([\\w\\s-]+)( ✦)?$".toRegex()
     // 1: level, 2: cosmetic level, 3: color code, 4: pet name, 5: skin
-    private val formattedPetsMenuNameRegex = "^(?:§r§e⭐ )?§r§7\\[Lvl (\\d+)](?: §r§8\\[§r§6(\\d+)§r§4✦§r§8])? §r((?:§.)*)([\\w\\s]+)(?:§r((?:§.)* ✦))?$".toRegex()
+    private val formattedPetsMenuNameRegex = "^(?:§r§e⭐ )?§r§7\\[Lvl (\\d+)](?: §r§8\\[§r§6(\\d+)§r§4✦§r§8])? §r((?:§.)*)([\\w\\s-]+)(?:§r((?:§.)* ✦))?$".toRegex()
     private val loadoutGuiNameRegex = "^\\((\\d+)/(\\d+)\\) Loadouts$".toRegex()
     private val backgroundSlotColor = Color(100, 100, 100, 150)
     private val borderSlotColor = Color(50, 50, 50, 150)
