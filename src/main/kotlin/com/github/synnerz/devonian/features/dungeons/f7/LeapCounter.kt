@@ -110,7 +110,7 @@ object LeapCounter : TextHudFeature(
                 if (SETTING_SHOW_ALERT.get())
                     Alert.show("&9${pos.playerCount} have leaped", 1000, SETTING_PLAY_SOUND.get())
             }
-            setLine("${StringUtils.colorForNumber(leapedPlayers.size, pos.playerCount)}${leapedPlayers.size}&f/&94 Leaped")
+            setLine("${StringUtils.colorForNumber(leapedPlayers.size, pos.playerCount)}${leapedPlayers.size}&f/&9${pos.playerCount} Leaped")
         }
 
         on<RenderOverlayEvent> {
