@@ -2,6 +2,7 @@ package com.github.synnerz.devonian.features.misc
 
 import com.github.synnerz.devonian.Devonian
 import com.github.synnerz.devonian.api.ChatUtils
+import com.github.synnerz.devonian.api.Location
 import com.github.synnerz.devonian.api.Scheduler
 import com.github.synnerz.devonian.api.events.EventBus
 import com.github.synnerz.devonian.api.events.KeyPressEvent
@@ -34,9 +35,13 @@ object KeyShortcuts : Screen(Component.literal("Devonian.KeyShortcuts")) {
     private val main = UIRect(30.0, 17.5, 40.0, 65.0, parent = background).apply {
         setColor(Color(25, 25, 25, 255))
     }
-    private val inputRect = UIRect(1.0, 1.0, 53.0, 10.0, parent = main).apply {
+    private val inputRect = UIRect(1.0, 1.0, 26.0, 10.0, parent = main).apply {
         setColor(Color(50, 50, 50, 255))
         addChild(UIText(0.0, 0.0, 100.0, 100.0, "Message", true))
+    }
+    private val inputAreaRect = UIRect(28.0, 1.0, 26.0, 10.0, parent = main).apply {
+        setColor(Color(50, 50, 50, 255))
+        addChild(UIText(0.0, 0.0, 100.0, 100.0, "Area", true))
     }
     private val keyRect = UIRect(55.0, 1.0, 23.0, 10.0, parent = main).apply {
         setColor(Color(50, 50, 50, 255))
@@ -53,7 +58,7 @@ object KeyShortcuts : Screen(Component.literal("Devonian.KeyShortcuts")) {
         addChild(UIText(0.0, 0.0, 100.0, 100.0, "§a+", true).apply { textScale = 1.5f })
         onMouseRelease {
             if (it.button != 1) return@onMouseRelease
-            createKeyBind(if (components.isEmpty()) 1 else 1 + (components.size % 7), "/placeholder", -1)
+            createKeyBind(if (components.isEmpty()) 1 else 1 + (components.size % 7), "/placeholder", "", -1)
         }
     }
     private val leftArrow = UIRect(1.0, 89.0, 10.0, 10.0, parent = main).apply {
@@ -80,24 +85,67 @@ object KeyShortcuts : Screen(Component.literal("Devonian.KeyShortcuts")) {
         }
 
     private val bindsList = mutableListOf<ShortCut>()
-    private var keyCache = ImmutableListMultimap.of<Int, String>()
+    private var keyCache = ImmutableListMultimap.of<Int, ShortCut>()
 
     private fun rebuildCache() {
-        val cache = ArrayListMultimap.create<Int, String>()
+        val cache = ArrayListMultimap.create<Int, ShortCut>()
         bindsList.forEach {
             if (!it.shouldTrigger()) return@forEach
-            cache.put(it.bind, it.command)
+            cache.put(it.bind, it)
         }
 
         keyCache = ImmutableListMultimap.copyOf(cache)
     }
 
-    data class ShortCut(var bind: Int, var command: String) {
+    data class ShortCutArea(val area: String, val bang: Boolean) {
+        fun allow(otherArea: String?): Boolean {
+            if (area.isEmpty()) return true
+            if (otherArea.isNullOrEmpty()) return false
+            if (bang) return !area.equals(otherArea, ignoreCase = true)
+
+            return area.equals(otherArea, ignoreCase = true)
+        }
+    }
+
+    data class ShortCut(var bind: Int, var command: String, var area: String) {
+        val areaSet = mutableSetOf<ShortCutArea>()
+
+        init {
+            parseArea()
+        }
+
         fun shouldTrigger(): Boolean {
             if (bind == -1) return false
             if (command.isBlank()) return false
             if (command == "/placeholder") return false
             return true
+        }
+
+        fun inArea(): Boolean {
+            if (area.isEmpty()) return true
+            return areaSet.any { it.allow(Location.area) }
+        }
+
+        fun parseArea() {
+            if (area.isEmpty()) return
+            areaSet.clear()
+
+            if (!area.contains(",")) {
+                val bang = area.startsWith("!")
+                areaSet.add(ShortCutArea(
+                    area.replace("!", "").trim(),
+                    bang
+                ))
+                return
+            }
+
+            area.split(",").forEach { str ->
+                val bang = str.startsWith("!")
+                areaSet.add(ShortCutArea(
+                    str.replace("!", "").trim(),
+                    bang
+                ))
+            }
         }
     }
 
@@ -124,7 +172,9 @@ object KeyShortcuts : Screen(Component.literal("Devonian.KeyShortcuts")) {
                 val keycode = it.key.toIntOrNull() ?: return@forEach
                 val v = it.value.asJsonObject
                 val command = v.get("command").asString
-                createKeyBind(if (components.isEmpty()) 1 else 1 + (components.size % 7), command, keycode)
+                val a = v.get("area")
+                val area = if (a == null || a.isJsonNull) "" else a.asString
+                createKeyBind(if (components.isEmpty()) 1 else 1 + (components.size % 7), command, area, keycode)
             }
 
             rebuildCache()
@@ -178,19 +228,26 @@ object KeyShortcuts : Screen(Component.literal("Devonian.KeyShortcuts")) {
         }
     }
 
-    private fun createKeyBind(idx: Int, command: String, bind: Int) {
-        val data = ShortCut(bind, command)
+    private fun createKeyBind(idx: Int, command: String, area: String, bind: Int) {
+        val data = ShortCut(bind, command, area)
         val yy = (11 * idx) + 1.0
         val bindRect = UIRect(0.0, yy, 100.0, 10.0, parent = main).apply {
             setColor(Color(35, 35, 35, 0))
             hide()
         }
-        val input = UITextInput(1.0, 0.0, 53.0, 100.0, command, parent = bindRect).apply {
+        val input = UITextInput(1.0, 0.0, 26.0, 100.0, command, parent = bindRect).apply {
             setColor(Color(35, 35, 35, 255))
             onUnfocus {
                 data.command = text
                 updateCache()
                 rebuildCache()
+            }
+        }
+        val inputArea = UITextInput(28.0, 0.0, 26.0, 100.0, area, parent = bindRect).apply {
+            setColor(Color(35, 35, 35, 255))
+            onUnfocus {
+                data.area = text
+                data.parseArea()
             }
         }
         val keybind = UIKeyBind(55.0, 0.0, 23.0, 100.0, bind, parent = bindRect).apply {
@@ -232,12 +289,13 @@ object KeyShortcuts : Screen(Component.literal("Devonian.KeyShortcuts")) {
         bindsList.clear()
 
         for (data in bindsListCopy)
-            createKeyBind(if (components.isEmpty()) 1 else 1 + (components.size % 7), data.command, data.bind)
+            createKeyBind(if (components.isEmpty()) 1 else 1 + (components.size % 7), data.command, data.area, data.bind)
     }
 
     private fun triggerBind(bind: Int) {
         keyCache.get(bind).forEach {
-            ChatUtils.say(it)
+            if (!it.inArea()) return@forEach
+            ChatUtils.say(it.command)
         }
     }
 
@@ -277,6 +335,7 @@ object KeyShortcuts : Screen(Component.literal("Devonian.KeyShortcuts")) {
             val obj2 = JsonObject()
 
             obj2.addProperty("command", it.command)
+            obj2.addProperty("area", it.area)
             obj.add("${it.bind}", obj2)
         }
 
