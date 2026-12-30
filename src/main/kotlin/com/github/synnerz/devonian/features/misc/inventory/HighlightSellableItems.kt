@@ -37,6 +37,7 @@ object HighlightSellableItems : Feature(
         "Trap",
         "Inflatable Jerry"
     )
+    private val opheliaRegex = "^\\(\\d+/\\d+\\) Ophelia$".toRegex()
     private var inSellable = false
     private var scan = false
     private val slotsToHighlight = CopyOnWriteArrayList<Int>()
@@ -44,7 +45,7 @@ object HighlightSellableItems : Feature(
     override fun initialize() {
         on<ServerContainerOpenEvent> { event ->
             val title = event.titleStr
-            inSellable = title == "Trades" || title == "Booster Cookie" || title == "Ophelia"
+            inSellable = title == "Trades" || title == "Booster Cookie" || opheliaRegex.matches(title)
             scan = inSellable
         }
 
