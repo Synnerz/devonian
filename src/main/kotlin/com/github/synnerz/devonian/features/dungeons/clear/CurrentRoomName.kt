@@ -46,7 +46,7 @@ object CurrentRoomName : TextHudFeature(
     override fun getEditText(): List<String> = listOf("${prefix()}&aEntrance")
 
     private fun prefix(): String {
-        if (SETTING_DISPLAY_ROOM.get()) return ""
+        if (!SETTING_DISPLAY_ROOM.get()) return ""
 
         return SETTING_DISPLAY_PREFIX.get()
     }
