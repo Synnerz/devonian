@@ -1,6 +1,7 @@
 package com.github.synnerz.devonian.api.dungeon
 
 import com.github.synnerz.devonian.Devonian
+import com.github.synnerz.devonian.api.ChatUtils
 import com.github.synnerz.devonian.api.Location
 import com.github.synnerz.devonian.api.Party
 import com.github.synnerz.devonian.api.WorldUtils
@@ -10,6 +11,7 @@ import com.github.synnerz.devonian.api.dungeon.mapEnums.RoomTypes
 import com.github.synnerz.devonian.api.events.ActionbarEvent
 import com.github.synnerz.devonian.api.events.EventBus
 import com.github.synnerz.devonian.api.events.TickEvent
+import com.github.synnerz.devonian.commands.DevonianCommand
 import com.github.synnerz.devonian.features.WebsocketClient
 import com.github.synnerz.devonian.features.dungeons.map.DungeonMap
 import com.google.gson.Gson
@@ -262,17 +264,17 @@ object DungeonScanner {
     fun init() {
         // TODO: remove this whenever finished (or impl in debug tools)
 
-//        DevonianCommand.command.subcommand("getcore") { _, _ ->
-//            val player = Devonian.minecraft.player ?: return@subcommand 0
-//            val comp = WorldPosition(player.x.toInt(), player.z.toInt()).toComponent()
-//            val room = rooms.getOrNull(comp.getRoomIdx()) ?: return@subcommand 0
-//            for (comp in room.comps) {
-//                val x = comp.wx
-//                val z = comp.wz
-//                ChatUtils.sendMessage("hash: ${hashCeil(x, z, true)}")
-//            }
-//            1
-//        }
+        DevonianCommand.command.subcommand("getcore") { _, _ ->
+            val player = Devonian.minecraft.player ?: return@subcommand 0
+            val comp = WorldPosition(player.x.toInt(), player.z.toInt()).toComponent()
+            val room = rooms.getOrNull(comp.getRoomIdx()) ?: return@subcommand 0
+            for (comp in room.comps) {
+                val x = comp.wx
+                val z = comp.wz
+                ChatUtils.sendMessage("hash: ${hashCeil(x, z, true)}")
+            }
+            1
+        }
 //
 //        DevonianCommand.command.subcommand("getpuzzledata") { _, _ ->
 //            rooms.forEach {
