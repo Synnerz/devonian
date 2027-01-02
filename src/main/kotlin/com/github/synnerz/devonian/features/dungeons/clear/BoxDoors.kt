@@ -93,14 +93,7 @@ object BoxDoors : Feature(
         "",
         "Door Fill Phase",
     )
-    private val SETTING_RENDER_HIDDEN_DOORS = addSwitch(
-        "renderUnknownDoors",
-        false,
-        "Whether to highlight the doors that are in rooms that have not been explored yet." +
-        "Only applies to wither/blood doors.",
-        "Highlight Unknown Doors",
-        cheeto = true,
-    )
+    var RENDER_HIDDEN_DOORS = false
     private val SETTING_OUTLINE_OPENED_BLOOD = addSwitch(
         "outlineOpenedBlood",
         false,
@@ -190,7 +183,7 @@ object BoxDoors : Feature(
                 if (it.opened && !it.holyShitFairyDoorPleaseStopFlashingSobs) return@forEach
 
                 val hasExplored = it.rooms.all { !it.explored }
-                if (!SETTING_RENDER_HIDDEN_DOORS.get() && hasExplored) return@forEach
+                if (!RENDER_HIDDEN_DOORS && hasExplored) return@forEach
 
                 val colorWire: Color
                 val colorFill: Color
